@@ -1,9 +1,10 @@
 {
-  "latest_version": "4.1.52",
+  "latest_version": "4.1.53",
   "release_date": "2026-11-29",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.52。",
+    "[RELEASE] 主程序版本升级至 4.1.53。",
+    "[更新] 同步本轮主程序修复与优化内容。",
     "[更新] 同步本轮主程序修复与优化内容。",
     "[更新] 同步本轮主程序修复与优化内容。",
     "[更新] 同步本轮主程序修复与优化内容。",
@@ -12,27 +13,64 @@
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.52/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.53/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 25.3,
-      "sha256": "d1d64948a11696e5e88906676d1715f4c6886c5003ea258e63f8bb85973799ce",
+      "sha256": "d1a2ec476be77f026c658176cc63c2a1db5c420d4d212fb4036a901d9137c79a",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 26521075
+      "size": 26511164
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.52/LKDock_v4.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.53/LKDock_v4.0_update_Win.zip",
       "file_size_mb": 27.9,
-      "sha256": "e20dac9d5fbb3e4868fe51ffd251b7f493d48c7f7c977b169db98086e77f279c",
+      "sha256": "22ac14367236d05bdcaa1a3bde393d4be2ef88d011c23cb9dd605b639cc3ba2a",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 29244907
+      "size": 29243604
     }
   },
   "versions": [
+    {
+      "version": "4.1.53",
+      "release_date": "2026-11-29",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.53。",
+        "[更新] 同步本轮主程序修复与优化内容。",
+        "[更新] 同步本轮主程序修复与优化内容。",
+        "[更新] 同步本轮主程序修复与优化内容。",
+        "[更新] 同步本轮主程序修复与优化内容。",
+        "[新增] 4.0 辅因子力场库继续内嵌于 main4，不依赖外置资源即可释放 HEM 等参数。",
+        "[更新] 同步本轮主程序修复与优化内容。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.53/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 25.3,
+          "sha256": "d1a2ec476be77f026c658176cc63c2a1db5c420d4d212fb4036a901d9137c79a",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 26511164
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.53/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.9,
+          "sha256": "22ac14367236d05bdcaa1a3bde393d4be2ef88d011c23cb9dd605b639cc3ba2a",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 29243604
+        }
+      }
+    },
     {
       "version": "4.1.52",
       "release_date": "2026-11-29",
