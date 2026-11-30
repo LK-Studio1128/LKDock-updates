@@ -1,51 +1,84 @@
 {
-  "latest_version": "4.1.55",
-  "release_date": "2026-11-30",
+  "latest_version": "4.1.56",
+  "release_date": "2026-12-01",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.55。",
-    "[新增] 4.0 辅因子力场库继续内嵌于 main4，不依赖外置资源即可释放 HEM 等参数。",
-    "[更新] 同步本轮主程序修复与优化内容。",
-    "[更新] 同步本轮主程序修复与优化内容。",
-    "[更新] 同步本轮主程序修复与优化内容。",
-    "[更新] 同步本轮主程序修复与优化内容。",
-    "[更新] 同步本轮主程序修复与优化内容。",
-    "[更新] 同步本轮主程序修复与优化内容。",
-    "[更新] 同步本轮主程序修复与优化内容。"
+    "[RELEASE] 主程序版本升级至 4.1.56。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.55/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 25.3,
-      "sha256": "f30799cb0bdf6e6d1acf876fbac095c8536a382a141c78e4dce71d6ddebb74e9",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.56/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 25.5,
+      "sha256": "049a21db178e8b7b74e30f6094b6cdd73850a62d5b1221a2cec082517d5a622d",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 26571503
+      "size": 26730428
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.55/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 27.9,
-      "sha256": "ff1a4210d3be480e16a0f955a33ba34adee428442b1c380a6f2737a55239a857",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.56/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 27.2,
+      "sha256": "17edc9a659c62d45fe2e0986f1add3f09a71d8797cca910122f515acbc0880c8",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 29303418
+      "size": 28533800
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.55/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 26.1,
-      "sha256": "6001583cd4528b6b028b33a490deaf3b9ffe7a6d2db9b19025710430e99e94e1",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.56/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 26.3,
+      "sha256": "c5cbd415fa0f2e82e9b76b2a21c5e0c6d121bc900b7a5494b3190c06fa366470",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 27403103
+      "size": 27561871
     }
   },
   "versions": [
+    {
+      "version": "4.1.56",
+      "release_date": "2026-12-01",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.56。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.56/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 25.5,
+          "sha256": "049a21db178e8b7b74e30f6094b6cdd73850a62d5b1221a2cec082517d5a622d",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 26730428
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.56/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.2,
+          "sha256": "17edc9a659c62d45fe2e0986f1add3f09a71d8797cca910122f515acbc0880c8",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 28533800
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.56/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 26.3,
+          "sha256": "c5cbd415fa0f2e82e9b76b2a21c5e0c6d121bc900b7a5494b3190c06fa366470",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 27561871
+        }
+      }
+    },
     {
       "version": "4.1.55",
       "release_date": "2026-11-30",
