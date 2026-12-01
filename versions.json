@@ -46,14 +46,12 @@
       ]
     },
     "4.0": {
-      "target": "4.1.57",
+      "target": "4.1.58",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 主程序版本升级至 4.1.57。",
-        "[修复] AI 助手网络请求统一使用 gzip/deflate，修复 DeepSeek 返回 zstd 时出现 “NoneType object is not callable” 导致无法连接的问题。",
-        "[优化] 在线拉取模型列表后立即持久化，并优先显示对话模型；更新 DeepSeek、Anthropic、智谱、Qwen、Kimi、豆包当前模型预设。"
+        "[RELEASE] 主程序版本升级至 4.1.58。"
       ]
     }
   }
