@@ -1,48 +1,84 @@
 {
-  "latest_version": "4.1.59",
-  "release_date": "2026-12-03",
+  "latest_version": "4.1.60",
+  "release_date": "2026-12-04",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.59。",
-    "[修复] 修复 Windows/macOS MD 配置页因 QtWidgets 未定义导致“加载 MD 配置页失败(tab2)”的问题。",
-    "[优化] 多链/多拷贝结构缺失残基预检提示：建议保留与配体接触的功能组装/生物组装，避免 PDBFixer 对无关拷贝补环引发 EM 能量爆炸。",
-    "[修复] 修复水穿透分析与初始口袋驻留时间分析中引用未定义 _ts.dimensions 导致的 NameError。",
-    "[修复] 修复 protein-RNA 体系核酸自动降步长时 NVT 仍沿用 2 fs 的时间步不一致，避免 NVT 首步 SETTLE/LINCS 爆炸与 CUDA #700。",
-    "[优化] EM 有限力超过门禁但仍可继续时，首次 NVT 自动采用 0.5 fs 安全暖机；生产步数超过 5000 万步时提前给出运行量提示，不阻断流程。"
+    "[RELEASE] 主程序版本升级至 4.1.60。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.59/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.60/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 25.6,
-      "sha256": "2c15708fcdec5090b9874017ad4695c6c3dafe8a2bc73a6958020f4a20737b1f",
+      "sha256": "24a87a2fe9d2133595b6ca4b79075678de90e658c61f8752620eb684c4944113",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 26856327
+      "size": 26894079
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.59/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 27.3,
-      "sha256": "6d89d315f149eb1907d5201209fc52eb1c8414e533df915e97efbcb5ffb63e4a",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.60/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 27.4,
+      "sha256": "b7cf02e58a5cce99b7db747e27180f65f6982cdd5d41a6c39698099dde516d10",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 28657688
+      "size": 28693212
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.59/LKDock_v4.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.60/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 28.4,
-      "sha256": "a81e05e1c211d21bf6269a3b45f209de7182817753b9dfc55d65b1bb2de5b176",
+      "sha256": "0b004037c3b4cd9239cdc81379205ce11fc465b93b9a576cd6a250b47bd52f0c",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 29799326
+      "size": 29829005
     }
   },
   "versions": [
+    {
+      "version": "4.1.60",
+      "release_date": "2026-12-04",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.60。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.60/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 25.6,
+          "sha256": "24a87a2fe9d2133595b6ca4b79075678de90e658c61f8752620eb684c4944113",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 26894079
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.60/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.4,
+          "sha256": "b7cf02e58a5cce99b7db747e27180f65f6982cdd5d41a6c39698099dde516d10",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 28693212
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.60/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 28.4,
+          "sha256": "0b004037c3b4cd9239cdc81379205ce11fc465b93b9a576cd6a250b47bd52f0c",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 29829005
+        }
+      }
+    },
     {
       "version": "4.1.59",
       "release_date": "2026-12-03",

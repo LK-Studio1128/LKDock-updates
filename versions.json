@@ -46,12 +46,12 @@
       ]
     },
     "4.0": {
-      "target": "4.1.58",
+      "target": "4.1.60",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 主程序版本升级至 4.1.58。"
+        "[RELEASE] 主程序版本升级至 4.1.60。"
       ]
     }
   }
