@@ -36,16 +36,13 @@
       ]
     },
     "4.0": {
-      "target": "4.1.62",
+      "target": "4.1.63",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 主程序版本升级至 4.1.62。",
-        "[修复] 修复 Umbrella/SMD 将 Na+/Br- 等负离子选入 pull group 导致的 grompp 失败；统一离子/水/聚合物/辅因子排除，pbcatom 自动取质心最近原子，窗口区间按 grompp 起始坐标自适应。",
-        "[修复] PyMOL 命令参数改为按“引号外逗号”切分，修复含逗号文件名（如 2-isopropyl-8-methylphenanthrene-3,4-diol）被截断。",
-        "[新增] 多肽封端（N端 ACE / C端 NME）与肽配体归一化，按高置信度生效、默认关闭封端。",
-        "[修复] 受体预处理 worker 使用 UUID 隔离与独立临时目录，避免并行时 7.temp 同名文件互相覆盖，并支持 receptor_prep_max_workers 并发上限。"
+        "[RELEASE] 主程序版本升级至 4.1.63。",
+        "[修复] 修复第三方 SDF（如 GaussView 导出）缺少 V2000 版本字段、或芳香键级标注错误导致配体-配体 GAFF2/antechamber 参数化失败的问题：改为宽容读取，并仅在检测到重原子键级为非整数时按几何重定键级，保持原子顺序与连接不变，不影响正常分子体系。"
       ]
     }
   }
