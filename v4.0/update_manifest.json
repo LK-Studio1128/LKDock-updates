@@ -1,43 +1,92 @@
 {
-  "latest_version": "4.1.61",
-  "release_date": "2026-12-05",
+  "latest_version": "4.1.62",
+  "release_date": "2026-12-06",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.61。"
+    "[RELEASE] 主程序版本升级至 4.1.62。",
+    "[修复] 修复 Umbrella/SMD 将 Na+/Br- 等负离子选入 pull group 导致的 grompp 失败；统一离子/水/聚合物/辅因子排除，pbcatom 自动取质心最近原子，窗口区间按 grompp 起始坐标自适应。",
+    "[修复] PyMOL 命令参数改为按“引号外逗号”切分，修复含逗号文件名（如 2-isopropyl-8-methylphenanthrene-3,4-diol）被截断。",
+    "[新增] 多肽封端（N端 ACE / C端 NME）与肽配体归一化，按高置信度生效、默认关闭封端。",
+    "[修复] 受体预处理 worker 使用 UUID 隔离与独立临时目录，避免并行时 7.temp 同名文件互相覆盖，并支持 receptor_prep_max_workers 并发上限。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.61/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 25.8,
-      "sha256": "a418c4ffde600285391592d0c1aac848fe32a28b71300f2aa466603de6aad6ac",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.62/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 25.9,
+      "sha256": "bda1e9debb12eaa7fb462c6727cf56e82b7a63a89493f20931fcb283b5288764",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 27099660
+      "size": 27147615
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.61/LKDock_v4.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.62/LKDock_v4.0_update_Win.zip",
       "file_size_mb": 27.6,
-      "sha256": "bf296583043a36beb914ebb6b5eb131f6e919ddd5d3db69aff485c74a4e29874",
+      "sha256": "41b14a394d6ecfe584f12130101d3958232b9ed8736f60669c24e8554fa966e7",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 28912901
+      "size": 28973252
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.61/LKDock_v4.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.62/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 28.7,
-      "sha256": "add3d97d984fb202acdb960132f69851737964250a77dfe569e39d2ef078c6b2",
+      "sha256": "d9be6046739755b21d62956f153543d384b6ce47ca87cb50c661d8bedb758ade",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 30056640
+      "size": 30114321
     }
   },
   "versions": [
+    {
+      "version": "4.1.62",
+      "release_date": "2026-12-06",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.62。",
+        "[修复] 修复 Umbrella/SMD 将 Na+/Br- 等负离子选入 pull group 导致的 grompp 失败；统一离子/水/聚合物/辅因子排除，pbcatom 自动取质心最近原子，窗口区间按 grompp 起始坐标自适应。",
+        "[修复] PyMOL 命令参数改为按“引号外逗号”切分，修复含逗号文件名（如 2-isopropyl-8-methylphenanthrene-3,4-diol）被截断。",
+        "[新增] 多肽封端（N端 ACE / C端 NME）与肽配体归一化，按高置信度生效、默认关闭封端。",
+        "[修复] 受体预处理 worker 使用 UUID 隔离与独立临时目录，避免并行时 7.temp 同名文件互相覆盖，并支持 receptor_prep_max_workers 并发上限。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.62/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 25.9,
+          "sha256": "bda1e9debb12eaa7fb462c6727cf56e82b7a63a89493f20931fcb283b5288764",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 27147615
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.62/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.6,
+          "sha256": "41b14a394d6ecfe584f12130101d3958232b9ed8736f60669c24e8554fa966e7",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 28973252
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.62/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 28.7,
+          "sha256": "d9be6046739755b21d62956f153543d384b6ce47ca87cb50c661d8bedb758ade",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 30114321
+        }
+      }
+    },
     {
       "version": "4.1.61",
       "release_date": "2026-12-05",
