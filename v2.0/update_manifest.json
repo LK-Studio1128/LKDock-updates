@@ -1,48 +1,88 @@
 {
-  "latest_version": "2.1.61",
-  "release_date": "2026-12-05",
+  "latest_version": "2.1.62",
+  "release_date": "2026-12-06",
   "min_version_required": "2.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 2.1.61。",
-    "[更新] 同步本轮主程序修复与优化内容。",
-    "[更新] 同步本轮主程序修复与优化内容。",
-    "[修复] 受体金属完整性恢复与 HETATM 元素字段/编号规范化，兼容多链受体及 OpenBabel 重排。",
-    "[优化] 学术报告 2D/PyMOL/PPI/分析图全量嵌入，并生成可视化归档 ZIP、图片清单和 HTML 内嵌状态。",
-    "[优化] 虚拟筛选结果表、漏斗图、ADMET/评分字段和 SDF 输出链路增强。"
+    "[RELEASE] 主程序版本升级至 2.1.62。",
+    "[修复] 受体预处理 worker 改用 UUID 唯一标识，并为每个 worker 分配独立临时子目录，避免并行时 7.temp 同名文件互相覆盖。",
+    "[优化] 受体预处理并发上限支持 receptor_prep_max_workers 配置，默认按可用内存自适应（上限 24），提升多受体批量处理速度。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.61/LKDock_v2.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.62/LKDock_v2.0_update_Mac.zip",
       "file_size_mb": 6.7,
-      "sha256": "0533a5adb3f41ca2e6ac4135d5f0118957bd16460ed91c19c1fa066bdb51d495",
+      "sha256": "a2f8f0598a6d725244c99bcd1497f14baca3388bf4c66d0653b324a2c9cb2eac",
       "files_to_replace": [
         "main2.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 7005804
+      "size": 7008183
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.61/LKDock_v2.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.62/LKDock_v2.0_update_Win.zip",
       "file_size_mb": 7.2,
-      "sha256": "c0dc5f9f661c5aab84d97a6876fc22b1f9b987a18ac454aa0466385b127c5984",
+      "sha256": "0d9a2d56044452e406c7d0476cf808e2687d6637865d5b6c1e8e8abc141111a8",
       "files_to_replace": [
         "main2.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 7600266
+      "size": 7601376
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.61/LKDock_v2.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.62/LKDock_v2.0_update_Linux.zip",
       "file_size_mb": 7.0,
-      "sha256": "820f510358d5268e766d04f76a834369e6da6915f3dd9e7de6bb930d10dacc4f",
+      "sha256": "2621a21f360e67a2897a73eeebf7f4b32318af9b05d4444f2211a6a0483b8077",
       "files_to_replace": [
         "main2.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 7303343
+      "size": 7306624
     }
   },
   "versions": [
+    {
+      "version": "2.1.62",
+      "release_date": "2026-12-06",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 2.1.62。",
+        "[修复] 受体预处理 worker 改用 UUID 唯一标识，并为每个 worker 分配独立临时子目录，避免并行时 7.temp 同名文件互相覆盖。",
+        "[优化] 受体预处理并发上限支持 receptor_prep_max_workers 配置，默认按可用内存自适应（上限 24），提升多受体批量处理速度。"
+      ],
+      "min_from_version": "2.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.62/LKDock_v2.0_update_Mac.zip",
+          "file_size_mb": 6.7,
+          "sha256": "a2f8f0598a6d725244c99bcd1497f14baca3388bf4c66d0653b324a2c9cb2eac",
+          "files_to_replace": [
+            "main2.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 7008183
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.62/LKDock_v2.0_update_Win.zip",
+          "file_size_mb": 7.2,
+          "sha256": "0d9a2d56044452e406c7d0476cf808e2687d6637865d5b6c1e8e8abc141111a8",
+          "files_to_replace": [
+            "main2.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 7601376
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v2.1.62/LKDock_v2.0_update_Linux.zip",
+          "file_size_mb": 7.0,
+          "sha256": "2621a21f360e67a2897a73eeebf7f4b32318af9b05d4444f2211a6a0483b8077",
+          "files_to_replace": [
+            "main2.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 7306624
+        }
+      }
+    },
     {
       "version": "2.1.61",
       "release_date": "2026-12-05",
