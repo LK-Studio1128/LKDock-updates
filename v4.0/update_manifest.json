@@ -1,48 +1,90 @@
 {
-  "latest_version": "4.1.66",
+  "latest_version": "4.1.67",
   "release_date": "2026-12-06",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.66。",
-    "[修复] MD 体系来源优先级：默认 source_mode=auto 时，只要 MD 面板存在用户显式选择的复合物/体系文件（custom_pairs / custom_complex_pdb）就以其为主，不再回退扫描旧对接目录；仅在显式选择扫描模式（smp_top1/smp_all/ppi_top/ppi_all）时才忽略界面输入。",
-    "[修复] LIE 不再局限于 Protein-LIG：两组分纯配体/共组装体系改用经典 LIA/LIB 交叉能量对，并据此启用 GPU 下的 CPU 重跑路径。",
-    "[修复] 便携版配置路径保护：整包复制/移动后，配置 JSON 中旧的绝对 config/history 路径不再覆盖当前运行程序初始化的路径。",
-    "[修复] “重置软件”入口在无 clear_win 顶层窗口时不再空引用崩溃（文件清理完成后正常退出）；MD 界面同步显示多段变温生产（production_stages）编辑入口，与运行时读取一致（Mac/Windows 桌面界面）。",
-    "[修复] 接触图混合体系模式：纯小分子/混合体系组分残基自动改用 heavy_atom 5 Å 组分-组分接触频率矩阵，保证标签与矩阵语义一致。"
+    "[RELEASE] 主程序版本升级至 4.1.67。",
+    "[修复] GPU-only（gmx_gpu_fallback=error）遇 CUDA #700/#719 或 NaN 时新增自救：丢弃被污染的 md.cpt，从干净 npt.gro 在 GPU 上以 h-bonds + 缩小步长重开生产段；仅把积分/约束（-update）放回 CPU，-nb/-pme/-bonded 仍在 GPU，不属于 CPU 回退。自救成功/失败分别给出 gpu_only_rescue_ok / mdrun_gpu_failed_no_cpu_fallback 诊断；整机 CPU 回退块只在 gmx_gpu_fallback=cpu/auto 时执行，避免 GPU-only 自救成功被误判为失败。",
+    "[新增] NVE + constraints=none 高风险门禁：生产段同时为 NVE 且无键约束时明确提示风险与建议（无恒温器耗散数值误差、无 SHAKE 约束 X-H 高频振动，长跑易发散至 NaN/CUDA 错误）。",
+    "[修复] 多肽封端失败不再被静默吞掉：失败会作为 peptide_capping_failed warning 上浮（如暂存 PDB 只读导致 Permission denied）。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.67/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 26.1,
-      "sha256": "76a3ebf45c7b66f35d4e8d6308796c2eca7fb19aaa3aedcaedf8cec22cbad000",
+      "sha256": "e67af4c9fd5478e224dc63706e7bc393e52ae1361a4612225948fae400695af2",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 27367310
+      "size": 27371198
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.67/LKDock_v4.0_update_Win.zip",
       "file_size_mb": 27.9,
-      "sha256": "d5ee2116c2d02327c7a2209e2eb59bf654e7c7ed3952d9c5e9503d91a2abe8ee",
+      "sha256": "075639ff9df0cccdd0403c8c2d21d28bc17cb2fe2e78d803159bc0f45a58c2b4",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 29205678
+      "size": 29210538
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.67/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 28.9,
-      "sha256": "c550cdee718a1e24d08209e6f204d90f8e4e3c034b9bc4cce073343f16d33b30",
+      "sha256": "651c514856dd0dc2261fb9c848e33255ce1a6f7ce4dff4841090ae39efac1841",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 30349763
+      "size": 30354153
     }
   },
   "versions": [
+    {
+      "version": "4.1.67",
+      "release_date": "2026-12-06",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.67。",
+        "[修复] GPU-only（gmx_gpu_fallback=error）遇 CUDA #700/#719 或 NaN 时新增自救：丢弃被污染的 md.cpt，从干净 npt.gro 在 GPU 上以 h-bonds + 缩小步长重开生产段；仅把积分/约束（-update）放回 CPU，-nb/-pme/-bonded 仍在 GPU，不属于 CPU 回退。自救成功/失败分别给出 gpu_only_rescue_ok / mdrun_gpu_failed_no_cpu_fallback 诊断；整机 CPU 回退块只在 gmx_gpu_fallback=cpu/auto 时执行，避免 GPU-only 自救成功被误判为失败。",
+        "[新增] NVE + constraints=none 高风险门禁：生产段同时为 NVE 且无键约束时明确提示风险与建议（无恒温器耗散数值误差、无 SHAKE 约束 X-H 高频振动，长跑易发散至 NaN/CUDA 错误）。",
+        "[修复] 多肽封端失败不再被静默吞掉：失败会作为 peptide_capping_failed warning 上浮（如暂存 PDB 只读导致 Permission denied）。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.67/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 26.1,
+          "sha256": "e67af4c9fd5478e224dc63706e7bc393e52ae1361a4612225948fae400695af2",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 27371198
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.67/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.9,
+          "sha256": "075639ff9df0cccdd0403c8c2d21d28bc17cb2fe2e78d803159bc0f45a58c2b4",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 29210538
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.67/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 28.9,
+          "sha256": "651c514856dd0dc2261fb9c848e33255ce1a6f7ce4dff4841090ae39efac1841",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 30354153
+        }
+      }
+    },
     {
       "version": "4.1.66",
       "release_date": "2026-12-06",
