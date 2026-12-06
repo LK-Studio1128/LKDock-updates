@@ -1,46 +1,94 @@
 {
-  "latest_version": "4.1.65",
+  "latest_version": "4.1.66",
   "release_date": "2026-12-06",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.65。",
-    "[新增] MD 报告新增径向分布函数配位数 n(r) 汇总（仅混合体系，以新增文件方式提供，不改动既有 schema）。",
-    "[修复] MD 报告图片覆盖审计与 GMX 原生图收集：统一以 outputs + gmx_native/ 为准，Word 嵌图与 PDF 完全同源，避免漏图/重复图。",
-    "[新增] MD 报告新增“完整模拟参数表”（实际运行值优先），HTML/PDF/Word/Markdown 同一数据源，并补全技术报告概览中的实际运行参数。"
+    "[RELEASE] 主程序版本升级至 4.1.66。",
+    "[修复] MD 体系来源优先级：默认 source_mode=auto 时，只要 MD 面板存在用户显式选择的复合物/体系文件（custom_pairs / custom_complex_pdb）就以其为主，不再回退扫描旧对接目录；仅在显式选择扫描模式（smp_top1/smp_all/ppi_top/ppi_all）时才忽略界面输入。",
+    "[修复] LIE 不再局限于 Protein-LIG：两组分纯配体/共组装体系改用经典 LIA/LIB 交叉能量对，并据此启用 GPU 下的 CPU 重跑路径。",
+    "[修复] 便携版配置路径保护：整包复制/移动后，配置 JSON 中旧的绝对 config/history 路径不再覆盖当前运行程序初始化的路径。",
+    "[修复] “重置软件”入口在无 clear_win 顶层窗口时不再空引用崩溃（文件清理完成后正常退出）；MD 界面同步显示多段变温生产（production_stages）编辑入口，与运行时读取一致（Mac/Windows 桌面界面）。",
+    "[修复] 接触图混合体系模式：纯小分子/混合体系组分残基自动改用 heavy_atom 5 Å 组分-组分接触频率矩阵，保证标签与矩阵语义一致。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 26.1,
-      "sha256": "1e579a0da5f9308d1322139da982e1565fa470b1e6d7f5bdcbe9f9aeb3c937a2",
+      "sha256": "76a3ebf45c7b66f35d4e8d6308796c2eca7fb19aaa3aedcaedf8cec22cbad000",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 27344029
+      "size": 27367310
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 27.8,
-      "sha256": "524da2eeee7ac671bf0b9bfbdac254e9f527f3474350dcc3a674586dce6e4ec1",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 27.9,
+      "sha256": "d5ee2116c2d02327c7a2209e2eb59bf654e7c7ed3952d9c5e9503d91a2abe8ee",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 29182787
+      "size": 29205678
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 28.9,
-      "sha256": "5888948d4706c3140e348d8ccd0101e98b2a627952a6342c3b60c214fcae6994",
+      "sha256": "c550cdee718a1e24d08209e6f204d90f8e4e3c034b9bc4cce073343f16d33b30",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 30344096
+      "size": 30349763
     }
   },
   "versions": [
+    {
+      "version": "4.1.66",
+      "release_date": "2026-12-06",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.66。",
+        "[修复] MD 体系来源优先级：默认 source_mode=auto 时，只要 MD 面板存在用户显式选择的复合物/体系文件（custom_pairs / custom_complex_pdb）就以其为主，不再回退扫描旧对接目录；仅在显式选择扫描模式（smp_top1/smp_all/ppi_top/ppi_all）时才忽略界面输入。",
+        "[修复] LIE 不再局限于 Protein-LIG：两组分纯配体/共组装体系改用经典 LIA/LIB 交叉能量对，并据此启用 GPU 下的 CPU 重跑路径。",
+        "[修复] 便携版配置路径保护：整包复制/移动后，配置 JSON 中旧的绝对 config/history 路径不再覆盖当前运行程序初始化的路径。",
+        "[修复] “重置软件”入口在无 clear_win 顶层窗口时不再空引用崩溃（文件清理完成后正常退出）；MD 界面同步显示多段变温生产（production_stages）编辑入口，与运行时读取一致（Mac/Windows 桌面界面）。",
+        "[修复] 接触图混合体系模式：纯小分子/混合体系组分残基自动改用 heavy_atom 5 Å 组分-组分接触频率矩阵，保证标签与矩阵语义一致。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 26.1,
+          "sha256": "76a3ebf45c7b66f35d4e8d6308796c2eca7fb19aaa3aedcaedf8cec22cbad000",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 27367310
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.9,
+          "sha256": "d5ee2116c2d02327c7a2209e2eb59bf654e7c7ed3952d9c5e9503d91a2abe8ee",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 29205678
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.66/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 28.9,
+          "sha256": "c550cdee718a1e24d08209e6f204d90f8e4e3c034b9bc4cce073343f16d33b30",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 30349763
+        }
+      }
+    },
     {
       "version": "4.1.65",
       "release_date": "2026-12-06",
