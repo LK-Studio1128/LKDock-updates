@@ -36,15 +36,17 @@
       ]
     },
     "4.0": {
-      "target": "4.1.65",
+      "target": "4.1.66",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 主程序版本升级至 4.1.65。",
-        "[新增] MD 报告新增径向分布函数配位数 n(r) 汇总（仅混合体系，以新增文件方式提供，不改动既有 schema）。",
-        "[修复] MD 报告图片覆盖审计与 GMX 原生图收集：统一以 outputs + gmx_native/ 为准，Word 嵌图与 PDF 完全同源，避免漏图/重复图。",
-        "[新增] MD 报告新增“完整模拟参数表”（实际运行值优先），HTML/PDF/Word/Markdown 同一数据源，并补全技术报告概览中的实际运行参数。"
+        "[RELEASE] 主程序版本升级至 4.1.66。",
+        "[修复] MD 体系来源优先级：默认 source_mode=auto 时，只要 MD 面板存在用户显式选择的复合物/体系文件（custom_pairs / custom_complex_pdb）就以其为主，不再回退扫描旧对接目录；仅在显式选择扫描模式（smp_top1/smp_all/ppi_top/ppi_all）时才忽略界面输入。",
+        "[修复] LIE 不再局限于 Protein-LIG：两组分纯配体/共组装体系改用经典 LIA/LIB 交叉能量对，并据此启用 GPU 下的 CPU 重跑路径。",
+        "[修复] 便携版配置路径保护：整包复制/移动后，配置 JSON 中旧的绝对 config/history 路径不再覆盖当前运行程序初始化的路径。",
+        "[修复] “重置软件”入口在无 clear_win 顶层窗口时不再空引用崩溃（文件清理完成后正常退出）；MD 界面同步显示多段变温生产（production_stages）编辑入口，与运行时读取一致（Mac/Windows 桌面界面）。",
+        "[修复] 接触图混合体系模式：纯小分子/混合体系组分残基自动改用 heavy_atom 5 Å 组分-组分接触频率矩阵，保证标签与矩阵语义一致。"
       ]
     }
   }
