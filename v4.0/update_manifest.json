@@ -1,44 +1,90 @@
 {
-  "latest_version": "4.1.64",
+  "latest_version": "4.1.65",
   "release_date": "2026-12-06",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.64。",
-    "[修复] 修复第三方 mol2（如 GaussView 导出）键类型大小写非标准（Ar/AM 等）被 RDKit/antechamber 静默丢弃、导致环碳开价与 antechamber “Weird atomic valence” 失败的问题：归一化 BOND 段键类型，并在声明键数大于实际解析键数时改走键级修复。"
+    "[RELEASE] 主程序版本升级至 4.1.65。",
+    "[新增] MD 报告新增径向分布函数配位数 n(r) 汇总（仅混合体系，以新增文件方式提供，不改动既有 schema）。",
+    "[修复] MD 报告图片覆盖审计与 GMX 原生图收集：统一以 outputs + gmx_native/ 为准，Word 嵌图与 PDF 完全同源，避免漏图/重复图。",
+    "[新增] MD 报告新增“完整模拟参数表”（实际运行值优先），HTML/PDF/Word/Markdown 同一数据源，并补全技术报告概览中的实际运行参数。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.64/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 25.9,
-      "sha256": "db6e06d3739230901ee5c3813aa76cbd962c041ce403127061d9658afda6c21d",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 26.1,
+      "sha256": "1e579a0da5f9308d1322139da982e1565fa470b1e6d7f5bdcbe9f9aeb3c937a2",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 27174551
+      "size": 27344029
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.64/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 27.7,
-      "sha256": "cb1790215086bd8ea04253d3c8f2d0a1c389eeaf7089b52c29bccaedab97f0bb",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 27.8,
+      "sha256": "524da2eeee7ac671bf0b9bfbdac254e9f527f3474350dcc3a674586dce6e4ec1",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 28999531
+      "size": 29182787
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.64/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 28.7,
-      "sha256": "13a2d46c868ba2766358eac620b1d48efcce2251ee505852dbe9dd8186e75c8a",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 28.9,
+      "sha256": "5888948d4706c3140e348d8ccd0101e98b2a627952a6342c3b60c214fcae6994",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 30144796
+      "size": 30344096
     }
   },
   "versions": [
+    {
+      "version": "4.1.65",
+      "release_date": "2026-12-06",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.65。",
+        "[新增] MD 报告新增径向分布函数配位数 n(r) 汇总（仅混合体系，以新增文件方式提供，不改动既有 schema）。",
+        "[修复] MD 报告图片覆盖审计与 GMX 原生图收集：统一以 outputs + gmx_native/ 为准，Word 嵌图与 PDF 完全同源，避免漏图/重复图。",
+        "[新增] MD 报告新增“完整模拟参数表”（实际运行值优先），HTML/PDF/Word/Markdown 同一数据源，并补全技术报告概览中的实际运行参数。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 26.1,
+          "sha256": "1e579a0da5f9308d1322139da982e1565fa470b1e6d7f5bdcbe9f9aeb3c937a2",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 27344029
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.8,
+          "sha256": "524da2eeee7ac671bf0b9bfbdac254e9f527f3474350dcc3a674586dce6e4ec1",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 29182787
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.65/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 28.9,
+          "sha256": "5888948d4706c3140e348d8ccd0101e98b2a627952a6342c3b60c214fcae6994",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 30344096
+        }
+      }
+    },
     {
       "version": "4.1.64",
       "release_date": "2026-12-06",
