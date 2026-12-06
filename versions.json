@@ -36,13 +36,15 @@
       ]
     },
     "4.0": {
-      "target": "4.1.64",
+      "target": "4.1.65",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 主程序版本升级至 4.1.64。",
-        "[修复] 修复第三方 mol2（如 GaussView 导出）键类型大小写非标准（Ar/AM 等）被 RDKit/antechamber 静默丢弃、导致环碳开价与 antechamber “Weird atomic valence” 失败的问题：归一化 BOND 段键类型，并在声明键数大于实际解析键数时改走键级修复。"
+        "[RELEASE] 主程序版本升级至 4.1.65。",
+        "[新增] MD 报告新增径向分布函数配位数 n(r) 汇总（仅混合体系，以新增文件方式提供，不改动既有 schema）。",
+        "[修复] MD 报告图片覆盖审计与 GMX 原生图收集：统一以 outputs + gmx_native/ 为准，Word 嵌图与 PDF 完全同源，避免漏图/重复图。",
+        "[新增] MD 报告新增“完整模拟参数表”（实际运行值优先），HTML/PDF/Word/Markdown 同一数据源，并补全技术报告概览中的实际运行参数。"
       ]
     }
   }
