@@ -1,46 +1,88 @@
 {
-  "latest_version": "4.1.71",
-  "release_date": "2026-12-07",
+  "latest_version": "4.1.72",
+  "release_date": "2026-12-08",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.71。",
-    "[优化] Windows GPU-only 全程保持全 GPU：-update 显式为 gpu，默认禁用 PME 自动调优 (-notunepme)，崩溃恢复从干净 npt.gro 以 h-bonds + 更小步长重开，不自动转 CPU。",
-    "[验证] Windows 原生 RTX 3080 Ti + GROMACS 2026.2 已完成 1 ns 全 GPU 生产测试，GPU Update/Constrain 在 GPU 上执行。",
-    "[修复] GPU-only 恢复计划为空时启用全 GPU 内置硬兜底；NPT 终极恢复同样保持全 GPU。"
+    "[RELEASE] 主程序版本升级至 4.1.72。",
+    "[修复] 彻底移除 MD 模拟界面的“模拟方式预设”，避免预设标签自动覆盖温度、压力、积分、恒温恒压及 GPU 参数。",
+    "[修复] 旧配置中的 md_preset 字段在加载时直接清理，不再迁移或改写任何模拟参数。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.72/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 26.2,
-      "sha256": "eaf44a3fda3e717d2448c75cd69d9d39fdf2d7764001420130b0330c8d1189a1",
+      "sha256": "5e8a8a1d49d51fbceb7d3f189a13e52bbbbd3c4d15a6bb342befb6c8498b54e2",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 27440892
+      "size": 27465792
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.72/LKDock_v4.0_update_Win.zip",
       "file_size_mb": 27.9,
-      "sha256": "123907e83de9ccd23d73d9599959b1b81ced73925b7c4ea680bf4842cdaf3407",
+      "sha256": "8b1fe85b261db88f443eb5750b615b811932bde868eb053a4248124ac68bf7de",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 29273204
+      "size": 29297050
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.72/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 29.0,
-      "sha256": "06acae8a255ecf9a50013f8d26db336604dd01112251bf04d4bc1388b6ab48e7",
+      "sha256": "05357e857f3a6ffe263c6a655bbf3b6bd963f3fff763bcb67348bd7dbe786d37",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 30427969
+      "size": 30453993
     }
   },
   "versions": [
+    {
+      "version": "4.1.72",
+      "release_date": "2026-12-08",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.72。",
+        "[修复] 彻底移除 MD 模拟界面的“模拟方式预设”，避免预设标签自动覆盖温度、压力、积分、恒温恒压及 GPU 参数。",
+        "[修复] 旧配置中的 md_preset 字段在加载时直接清理，不再迁移或改写任何模拟参数。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.72/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 26.2,
+          "sha256": "5e8a8a1d49d51fbceb7d3f189a13e52bbbbd3c4d15a6bb342befb6c8498b54e2",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 27465792
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.72/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.9,
+          "sha256": "8b1fe85b261db88f443eb5750b615b811932bde868eb053a4248124ac68bf7de",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 29297050
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.72/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 29.0,
+          "sha256": "05357e857f3a6ffe263c6a655bbf3b6bd963f3fff763bcb67348bd7dbe786d37",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 30453993
+        }
+      }
+    },
     {
       "version": "4.1.71",
       "release_date": "2026-12-07",
