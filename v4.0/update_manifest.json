@@ -1,46 +1,90 @@
 {
-  "latest_version": "4.1.70",
+  "latest_version": "4.1.71",
   "release_date": "2026-12-07",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 4.1.70。",
-    "[优化] Windows GPU-only 保持全 GPU：-update 显式为 gpu，默认禁用 PME 自动调优 (-notunepme)，崩溃恢复从干净 npt.gro 以 h-bonds + 更小步长重开，全程不自动转 CPU。",
-    "[验证] Windows 原生 RTX 3080 Ti + GROMACS 2026.2 完成 1 ns 全 GPU 生产测试，GPU Update/Constrain 在 GPU 上执行，无 CPU Update。",
+    "[RELEASE] 主程序版本升级至 4.1.71。",
+    "[优化] Windows GPU-only 全程保持全 GPU：-update 显式为 gpu，默认禁用 PME 自动调优 (-notunepme)，崩溃恢复从干净 npt.gro 以 h-bonds + 更小步长重开，不自动转 CPU。",
+    "[验证] Windows 原生 RTX 3080 Ti + GROMACS 2026.2 已完成 1 ns 全 GPU 生产测试，GPU Update/Constrain 在 GPU 上执行。",
     "[修复] GPU-only 恢复计划为空时启用全 GPU 内置硬兜底；NPT 终极恢复同样保持全 GPU。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.70/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 26.2,
-      "sha256": "da34bece26b2ba181ff0629869bf39ef87e2058e4dd1c296ae1f7ea2150eb106",
+      "sha256": "eaf44a3fda3e717d2448c75cd69d9d39fdf2d7764001420130b0330c8d1189a1",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 27435178
+      "size": 27440892
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.70/LKDock_v4.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Win.zip",
       "file_size_mb": 27.9,
-      "sha256": "e64cd4847d991d381a3e73606e32f273ac4d81f6c3cd8047a7b7f171c62b3250",
+      "sha256": "123907e83de9ccd23d73d9599959b1b81ced73925b7c4ea680bf4842cdaf3407",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 29266292
+      "size": 29273204
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.70/LKDock_v4.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 29.0,
-      "sha256": "239e2941bd1e0d507c67f03d2640471ab1fffa23dedcaf2a8d70e2475fedc63d",
+      "sha256": "06acae8a255ecf9a50013f8d26db336604dd01112251bf04d4bc1388b6ab48e7",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 30422249
+      "size": 30427969
     }
   },
   "versions": [
+    {
+      "version": "4.1.71",
+      "release_date": "2026-12-07",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 主程序版本升级至 4.1.71。",
+        "[优化] Windows GPU-only 全程保持全 GPU：-update 显式为 gpu，默认禁用 PME 自动调优 (-notunepme)，崩溃恢复从干净 npt.gro 以 h-bonds + 更小步长重开，不自动转 CPU。",
+        "[验证] Windows 原生 RTX 3080 Ti + GROMACS 2026.2 已完成 1 ns 全 GPU 生产测试，GPU Update/Constrain 在 GPU 上执行。",
+        "[修复] GPU-only 恢复计划为空时启用全 GPU 内置硬兜底；NPT 终极恢复同样保持全 GPU。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 26.2,
+          "sha256": "eaf44a3fda3e717d2448c75cd69d9d39fdf2d7764001420130b0330c8d1189a1",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 27440892
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 27.9,
+          "sha256": "123907e83de9ccd23d73d9599959b1b81ced73925b7c4ea680bf4842cdaf3407",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 29273204
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.71/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 29.0,
+          "sha256": "06acae8a255ecf9a50013f8d26db336604dd01112251bf04d4bc1388b6ab48e7",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 30427969
+        }
+      }
+    },
     {
       "version": "4.1.70",
       "release_date": "2026-12-07",
