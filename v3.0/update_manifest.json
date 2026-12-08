@@ -1,45 +1,86 @@
 {
-  "latest_version": "3.1.62",
-  "release_date": "2026-12-06",
+  "latest_version": "3.1.74",
+  "release_date": "2026-12-08",
   "min_version_required": "3.0.0",
   "changes": [
-    "[RELEASE] 主程序版本升级至 3.1.62。",
-    "[修复] 受体预处理 worker 改用 UUID 唯一标识，并为每个 worker 分配独立临时子目录，避免并行时 7.temp 同名文件互相覆盖。",
-    "[优化] 受体预处理并发上限支持 receptor_prep_max_workers 配置，默认按可用内存自适应（上限 24），提升多受体批量处理速度。"
+    "[RELEASE] 3.0 主程序版本升级至 3.1.74。",
+    "[修复] GPU-only 与 GROMACS GPU 运行稳定性相关修复同步至 3.0 分支。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.62/LKDock_v3.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Mac.zip",
       "file_size_mb": 9.6,
-      "sha256": "f4d2fec2ff878e93b859e3284d4c6fad3330a707952678968605cea2ab7e60b4",
+      "sha256": "76abc6a9663125d900cb13d11ff0af89b3f2023dcd3dbe145d125ea6a4f9a4a1",
       "files_to_replace": [
         "main3.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 10081756
+      "size": 10081657
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.62/LKDock_v3.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Win.zip",
       "file_size_mb": 10.4,
-      "sha256": "364291ac6b9c21588a7b45f8043e1b31113641dd151b648f00e5eb740f313487",
+      "sha256": "5dd697cb64f7008d720c3c4662135214ec3df6f6cb564e76d2b3aaa2d816b8d6",
       "files_to_replace": [
         "main3.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 10922966
+      "size": 10922967
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.62/LKDock_v3.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Linux.zip",
       "file_size_mb": 10.5,
-      "sha256": "0386fc0ece09a6dab4b30243376bbb1c376e00033f9d335dfbf6fb9a2ac10421",
+      "sha256": "0589bf39160bb2f8ad727e3ea89846922eb27982f86b5d74d07887b9332a4a79",
       "files_to_replace": [
         "main3.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 11036989
+      "size": 11036875
     }
   },
   "versions": [
+    {
+      "version": "3.1.74",
+      "release_date": "2026-12-08",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 3.0 主程序版本升级至 3.1.74。",
+        "[修复] GPU-only 与 GROMACS GPU 运行稳定性相关修复同步至 3.0 分支。"
+      ],
+      "min_from_version": "3.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Mac.zip",
+          "file_size_mb": 9.6,
+          "sha256": "76abc6a9663125d900cb13d11ff0af89b3f2023dcd3dbe145d125ea6a4f9a4a1",
+          "files_to_replace": [
+            "main3.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 10081657
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Win.zip",
+          "file_size_mb": 10.4,
+          "sha256": "5dd697cb64f7008d720c3c4662135214ec3df6f6cb564e76d2b3aaa2d816b8d6",
+          "files_to_replace": [
+            "main3.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 10922967
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Linux.zip",
+          "file_size_mb": 10.5,
+          "sha256": "0589bf39160bb2f8ad727e3ea89846922eb27982f86b5d74d07887b9332a4a79",
+          "files_to_replace": [
+            "main3.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 11036875
+        }
+      }
+    },
     {
       "version": "3.1.62",
       "release_date": "2026-12-06",
