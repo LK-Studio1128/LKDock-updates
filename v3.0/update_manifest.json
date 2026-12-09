@@ -1,44 +1,86 @@
 {
-  "latest_version": "3.1.74",
-  "release_date": "2026-12-08",
+  "latest_version": "3.1.78",
+  "release_date": "2026-12-09",
   "min_version_required": "3.0.0",
   "changes": [
-    "[RELEASE] 3.0 主程序版本升级至 3.1.74。",
-    "[修复] GPU-only 与 GROMACS GPU 运行稳定性相关修复同步至 3.0 分支。"
+    "[RELEASE] 3.0 主程序版本升级至 3.1.78。",
+    "[同步] GPU-only 全 GPU 运行与稳定性修复同步至 3.0 分支。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.78/LKDock_v3.0_update_Mac.zip",
       "file_size_mb": 9.6,
-      "sha256": "76abc6a9663125d900cb13d11ff0af89b3f2023dcd3dbe145d125ea6a4f9a4a1",
+      "sha256": "3ad24db55039a154ee6e4002c137d9f384ab6e1ef8fb8d7e10feb39f8b701e18",
       "files_to_replace": [
         "main3.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 10081657
+      "size": 10086219
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.78/LKDock_v3.0_update_Win.zip",
       "file_size_mb": 10.4,
-      "sha256": "5dd697cb64f7008d720c3c4662135214ec3df6f6cb564e76d2b3aaa2d816b8d6",
+      "sha256": "e17a174113505ee37a1735c02735e31e0aad065dbe0907a8a4db41aefdd5991d",
       "files_to_replace": [
         "main3.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 10922967
+      "size": 10927718
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.74/LKDock_v3.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.78/LKDock_v3.0_update_Linux.zip",
       "file_size_mb": 10.5,
-      "sha256": "0589bf39160bb2f8ad727e3ea89846922eb27982f86b5d74d07887b9332a4a79",
+      "sha256": "3756284aa8d433486c23e8889e03bf7cbea1b343ce339052ffbc0fe66344dfe0",
       "files_to_replace": [
         "main3.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 11036875
+      "size": 11045222
     }
   },
   "versions": [
+    {
+      "version": "3.1.78",
+      "release_date": "2026-12-09",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 3.0 主程序版本升级至 3.1.78。",
+        "[同步] GPU-only 全 GPU 运行与稳定性修复同步至 3.0 分支。"
+      ],
+      "min_from_version": "3.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.78/LKDock_v3.0_update_Mac.zip",
+          "file_size_mb": 9.6,
+          "sha256": "3ad24db55039a154ee6e4002c137d9f384ab6e1ef8fb8d7e10feb39f8b701e18",
+          "files_to_replace": [
+            "main3.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 10086219
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.78/LKDock_v3.0_update_Win.zip",
+          "file_size_mb": 10.4,
+          "sha256": "e17a174113505ee37a1735c02735e31e0aad065dbe0907a8a4db41aefdd5991d",
+          "files_to_replace": [
+            "main3.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 10927718
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.78/LKDock_v3.0_update_Linux.zip",
+          "file_size_mb": 10.5,
+          "sha256": "3756284aa8d433486c23e8889e03bf7cbea1b343ce339052ffbc0fe66344dfe0",
+          "files_to_replace": [
+            "main3.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 11045222
+        }
+      }
+    },
     {
       "version": "3.1.74",
       "release_date": "2026-12-08",
