@@ -1,45 +1,86 @@
 {
-  "latest_version": "4.1.85",
+  "latest_version": "4.1.86",
   "release_date": "2026-12-11",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.1.85。",
-    "[优化] GPU-only 全程保持全 GPU：-update 显式为 gpu，默认禁用 PME 自动调优 (-notunepme)，崩溃恢复从干净 npt.gro 以 h-bonds + 更小步长重开，不自动转 CPU。",
-    "[验证] Windows 原生 RTX 3080 Ti + GROMACS 2026.2 已完成 1 ns 全 GPU 生产测试。"
+    "[RELEASE] 4.0 主程序版本升级至 4.1.86。",
+    "[优化] 沿用 GPU-only 全 GPU 生产与崩溃自救策略，同步三平台修复。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.85/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.86/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 26.8,
-      "sha256": "d54f2091ec0037f8fedaebd5e86978ea4f5346241e624efeb1edca7851d965cd",
+      "sha256": "966bad5e2c88f859173849a01350c739895afc0f6c86ca057ac91a92e665ee14",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 28064576
+      "size": 28148601
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.85/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 29.5,
-      "sha256": "f8243f7ef7edb90a6d26460dbbe1c1e5a70f32d141eaa620567826bc37db408b",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.86/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 29.6,
+      "sha256": "6d975639bbc406e12bb517f0d1a253cf4f5777b406a0c9efb1ff379910c80df5",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 30939965
+      "size": 31029964
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.85/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 29.1,
-      "sha256": "9866e8365b7ee4df50a94854f2e64bcc73cf0346ba45d33b21de0bcd0320ba2e",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.86/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 29.2,
+      "sha256": "f895abb7cc256c3d9c1f8da7aa8f25d3b8a06d4786cc6adceea52832185db12f",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 30532248
+      "size": 30619833
     }
   },
   "versions": [
+    {
+      "version": "4.1.86",
+      "release_date": "2026-12-11",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.1.86。",
+        "[优化] 沿用 GPU-only 全 GPU 生产与崩溃自救策略，同步三平台修复。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.86/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 26.8,
+          "sha256": "966bad5e2c88f859173849a01350c739895afc0f6c86ca057ac91a92e665ee14",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 28148601
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.86/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 29.6,
+          "sha256": "6d975639bbc406e12bb517f0d1a253cf4f5777b406a0c9efb1ff379910c80df5",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 31029964
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.86/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 29.2,
+          "sha256": "f895abb7cc256c3d9c1f8da7aa8f25d3b8a06d4786cc6adceea52832185db12f",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 30619833
+        }
+      }
+    },
     {
       "version": "4.1.85",
       "release_date": "2026-12-11",
