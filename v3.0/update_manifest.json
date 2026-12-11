@@ -1,43 +1,84 @@
 {
-  "latest_version": "3.1.83",
-  "release_date": "2026-12-10",
+  "latest_version": "3.1.84",
+  "release_date": "2026-12-11",
   "min_version_required": "3.0.0",
   "changes": [
-    "[RELEASE] 3.0 主程序版本升级至 3.1.83。"
+    "[RELEASE] 3.0 主程序版本升级至 3.1.84。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.83/LKDock_v3.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.84/LKDock_v3.0_update_Mac.zip",
       "file_size_mb": 9.7,
-      "sha256": "ea514870494761eaf71d707ef62ac3c1f02d8840f2f917a3a0107e549c46460e",
+      "sha256": "16b8cc77a4be4fdabd7acee097c632e3207e939696c3040fcf07d58b4c1e3d02",
       "files_to_replace": [
         "main3.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 10123249
+      "size": 10124819
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.83/LKDock_v3.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.84/LKDock_v3.0_update_Win.zip",
       "file_size_mb": 10.5,
-      "sha256": "1ebbe139f0ddcd7fc4430a9761626774f571812e90e23d57ab34cc6c0613bc8b",
+      "sha256": "79ff1c2e1e3a198665da93e2a3defe9d1af353b5990b53d593a503a337c282ea",
       "files_to_replace": [
         "main3.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 10962763
+      "size": 10963673
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.83/LKDock_v3.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.84/LKDock_v3.0_update_Linux.zip",
       "file_size_mb": 10.6,
-      "sha256": "b9c7f4ba950075817f7f2d9148948c774c64107d7d5464ac0bd9e5ed6f386a72",
+      "sha256": "e0e719b72ccb87417de12e2c50cdfc171cc62c3cf8f1f346a7179c9aa57778c9",
       "files_to_replace": [
         "main3.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 11086633
+      "size": 11086224
     }
   },
   "versions": [
+    {
+      "version": "3.1.84",
+      "release_date": "2026-12-11",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 3.0 主程序版本升级至 3.1.84。"
+      ],
+      "min_from_version": "3.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.84/LKDock_v3.0_update_Mac.zip",
+          "file_size_mb": 9.7,
+          "sha256": "16b8cc77a4be4fdabd7acee097c632e3207e939696c3040fcf07d58b4c1e3d02",
+          "files_to_replace": [
+            "main3.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 10124819
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.84/LKDock_v3.0_update_Win.zip",
+          "file_size_mb": 10.5,
+          "sha256": "79ff1c2e1e3a198665da93e2a3defe9d1af353b5990b53d593a503a337c282ea",
+          "files_to_replace": [
+            "main3.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 10963673
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.1.84/LKDock_v3.0_update_Linux.zip",
+          "file_size_mb": 10.6,
+          "sha256": "e0e719b72ccb87417de12e2c50cdfc171cc62c3cf8f1f346a7179c9aa57778c9",
+          "files_to_replace": [
+            "main3.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 11086224
+        }
+      }
+    },
     {
       "version": "3.1.83",
       "release_date": "2026-12-10",
