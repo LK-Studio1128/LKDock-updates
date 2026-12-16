@@ -9,33 +9,33 @@
   "platforms": {
     "macos": {
       "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 27.7,
-      "sha256": "fa99fcbf1ada2e8a971f1a1960c2b61660b0ad0b44dd75c3b3dea16e099521f1",
+      "file_size_mb": 27.8,
+      "sha256": "4e80a13b012e4384fafbc0e47d463d11eae53e9348fd1af22d9113204625c381",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 29086442
+      "size": 29109578
     },
     "windows": {
       "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Win.zip",
       "file_size_mb": 30.6,
-      "sha256": "28e300946908087fe0ada26ad20543f766cb7fe14b6b62b42b7538b9754b47cf",
+      "sha256": "2967298e00c3b0456213184c720b976b0c0f80e0d2aea4805aaf531f987b720d",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 32089540
+      "size": 32108458
     },
     "linux": {
       "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 30.2,
-      "sha256": "2eddc97e679565dfdbdf9d292129a94511d1c1bfe9686e488c25644de9835cc9",
+      "sha256": "2317f7d33bc50ba6e813642a8606d3ebb15434cb8d61c705e26e3579828ea398",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 31641955
+      "size": 31661705
     }
   },
   "versions": [
@@ -51,33 +51,33 @@
       "platforms": {
         "macos": {
           "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Mac.zip",
-          "file_size_mb": 27.7,
-          "sha256": "fa99fcbf1ada2e8a971f1a1960c2b61660b0ad0b44dd75c3b3dea16e099521f1",
+          "file_size_mb": 27.8,
+          "sha256": "4e80a13b012e4384fafbc0e47d463d11eae53e9348fd1af22d9113204625c381",
           "files_to_replace": [
             "main4.cpython-311-darwin.so"
           ],
           "python_version": "3.11",
-          "size": 29086442
+          "size": 29109578
         },
         "windows": {
           "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Win.zip",
           "file_size_mb": 30.6,
-          "sha256": "28e300946908087fe0ada26ad20543f766cb7fe14b6b62b42b7538b9754b47cf",
+          "sha256": "2967298e00c3b0456213184c720b976b0c0f80e0d2aea4805aaf531f987b720d",
           "files_to_replace": [
             "main4.cp311-win_amd64.pyd"
           ],
           "python_version": "3.11",
-          "size": 32089540
+          "size": 32108458
         },
         "linux": {
           "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Linux.zip",
           "file_size_mb": 30.2,
-          "sha256": "2eddc97e679565dfdbdf9d292129a94511d1c1bfe9686e488c25644de9835cc9",
+          "sha256": "2317f7d33bc50ba6e813642a8606d3ebb15434cb8d61c705e26e3579828ea398",
           "files_to_replace": [
             "main4.cpython-311-x86_64-linux-gnu.so"
           ],
           "python_version": "3.11",
-          "size": 31641955
+          "size": 31661705
         }
       }
     },
