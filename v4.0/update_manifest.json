@@ -1,44 +1,86 @@
 {
-  "latest_version": "4.1.95",
+  "latest_version": "4.1.96",
   "release_date": "2026-12-16",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.1.95。",
-    "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
+    "[RELEASE] 4.0 主程序版本升级至 4.1.96。",
+    "[修复] 重新编译三平台模块，确保包含 4.1.95 之后对 v4.0 主程序的修改。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.95/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 27.6,
-      "sha256": "01963cb5139584892431536f47ac76f0986fdc6dbaf18aecc36eb2d1d330ae3e",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 27.7,
+      "sha256": "fa99fcbf1ada2e8a971f1a1960c2b61660b0ad0b44dd75c3b3dea16e099521f1",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 28927531
+      "size": 29086442
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.95/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 30.4,
-      "sha256": "d4e891d2554616a44063f237b787018cdf73917ed8ed4d6835279308dc8c8f51",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 30.6,
+      "sha256": "28e300946908087fe0ada26ad20543f766cb7fe14b6b62b42b7538b9754b47cf",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 31917685
+      "size": 32089540
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.95/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 30.0,
-      "sha256": "f70c9e89309e670619d913c3a3e87bbdf45ce371971c09118a74740088a18a0f",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 30.2,
+      "sha256": "2eddc97e679565dfdbdf9d292129a94511d1c1bfe9686e488c25644de9835cc9",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 31469188
+      "size": 31641955
     }
   },
   "versions": [
+    {
+      "version": "4.1.96",
+      "release_date": "2026-12-16",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.1.96。",
+        "[修复] 重新编译三平台模块，确保包含 4.1.95 之后对 v4.0 主程序的修改。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 27.7,
+          "sha256": "fa99fcbf1ada2e8a971f1a1960c2b61660b0ad0b44dd75c3b3dea16e099521f1",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 29086442
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 30.6,
+          "sha256": "28e300946908087fe0ada26ad20543f766cb7fe14b6b62b42b7538b9754b47cf",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 32089540
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.1.96/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 30.2,
+          "sha256": "2eddc97e679565dfdbdf9d292129a94511d1c1bfe9686e488c25644de9835cc9",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 31641955
+        }
+      }
+    },
     {
       "version": "4.1.95",
       "release_date": "2026-12-16",
