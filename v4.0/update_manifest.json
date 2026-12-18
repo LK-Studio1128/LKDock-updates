@@ -1,44 +1,88 @@
 {
-  "latest_version": "4.2.3",
+  "latest_version": "4.2.4",
   "release_date": "2026-12-18",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.3。",
+    "[RELEASE] 4.0 主程序版本升级至 4.2.4。",
+    "[修复] MD 分析出图默认且最低 600 DPI 高清；新增 PNG + 矢量 PDF 双格式输出（plot_format=png+pdf）。",
     "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.3/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.4/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 29.3,
-      "sha256": "15c9047f415770d5f4e60fe9db9dd1c35969b782a2537f6d0f17fc772d041c5a",
+      "sha256": "c2b7070895e44c43ddf8075208133ef79945d53a086bc82b53647bed4a46b291",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 30742373
+      "size": 30759029
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.3/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 32.3,
-      "sha256": "8ac5f56e9befb26b09296398e71ae36895992bf54d58958c7722440d3ed49483",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.4/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 31.3,
+      "sha256": "285d9f200cce00dc8639836663e6ab5fbed65e681a995c4e9c49eb79aa8d9909",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 33886062
+      "size": 32803817
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.3/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 31.9,
-      "sha256": "4949a91aaa4bc8c4bda39274b8b93b7b9a01da544f7affd11eb0e83c2f829daf",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.4/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 32.6,
+      "sha256": "871c89a4a86ff4c6d5608ced59e2a08ac171626272be189d3662622c1b517d36",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 33458325
+      "size": 34146893
     }
   },
   "versions": [
+    {
+      "version": "4.2.4",
+      "release_date": "2026-12-18",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.4。",
+        "[修复] MD 分析出图默认且最低 600 DPI 高清；新增 PNG + 矢量 PDF 双格式输出（plot_format=png+pdf）。",
+        "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.4/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 29.3,
+          "sha256": "c2b7070895e44c43ddf8075208133ef79945d53a086bc82b53647bed4a46b291",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 30759029
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.4/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 31.3,
+          "sha256": "285d9f200cce00dc8639836663e6ab5fbed65e681a995c4e9c49eb79aa8d9909",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 32803817
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.4/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 32.6,
+          "sha256": "871c89a4a86ff4c6d5608ced59e2a08ac171626272be189d3662622c1b517d36",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 34146893
+        }
+      }
+    },
     {
       "version": "4.2.3",
       "release_date": "2026-12-18",
