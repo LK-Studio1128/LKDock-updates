@@ -1,46 +1,88 @@
 {
-  "latest_version": "4.2.5",
-  "release_date": "2026-12-20",
+  "latest_version": "4.2.6",
+  "release_date": "2026-12-21",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.5。",
-    "[修复] MD 分析出图默认且最低 600 DPI 高清；新增 PNG + 矢量 PDF 双格式输出（plot_format=png+pdf）。",
-    "[修复] 报告 figs/ 直接携带 600 DPI 原图与同名 PDF；PIL/PyMOL 产物（summary panel/快照）同步输出 PDF。",
+    "[RELEASE] 4.0 主程序版本升级至 4.2.6。",
+    "[新增] 扩充内置辅因子库并完整嵌入主程序（33 个辅因子，HEM 含 IC6/DIOXY/CPDI/HIS 状态），不依赖外部资源目录。",
     "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.5/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 29.9,
-      "sha256": "65ab13a77088e9bd2b3a324b5f001a7b4570ba60c38d3c6e3c3a1eefdbc5d9bc",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 30.9,
+      "sha256": "07bf16fbfbb9a00929d9e7736653786f2a0469cf0d4d177a0ec6618e9bb26b92",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 31322544
+      "size": 32398514
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.5/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 32.9,
-      "sha256": "ca3a784c64220d13671354612c4ab11860f971b2e9a4deebd2c5221d3f795631",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 34.0,
+      "sha256": "323bca3e307fbadfc443f259b2359a885197b7d46c4631b387eb4167b50a27a7",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 34535841
+      "size": 35676756
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.5/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 32.5,
-      "sha256": "d316de7d2bbb5be8d2258b2f285aec253c5d0fdf54c4c9bffa5a355be7cd7e41",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 33.6,
+      "sha256": "0156480ac1959c2a4b4083a328f75460138a58e61e58527f4341af88cd562af5",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 34108488
+      "size": 35268903
     }
   },
   "versions": [
+    {
+      "version": "4.2.6",
+      "release_date": "2026-12-21",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.6。",
+        "[新增] 扩充内置辅因子库并完整嵌入主程序（33 个辅因子，HEM 含 IC6/DIOXY/CPDI/HIS 状态），不依赖外部资源目录。",
+        "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 30.9,
+          "sha256": "07bf16fbfbb9a00929d9e7736653786f2a0469cf0d4d177a0ec6618e9bb26b92",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 32398514
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 34.0,
+          "sha256": "323bca3e307fbadfc443f259b2359a885197b7d46c4631b387eb4167b50a27a7",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 35676756
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 33.6,
+          "sha256": "0156480ac1959c2a4b4083a328f75460138a58e61e58527f4341af88cd562af5",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 35268903
+        }
+      }
+    },
     {
       "version": "4.2.5",
       "release_date": "2026-12-20",
