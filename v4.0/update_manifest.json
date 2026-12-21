@@ -1,45 +1,86 @@
 {
-  "latest_version": "4.2.6",
-  "release_date": "2026-12-21",
+  "latest_version": "4.2.7",
+  "release_date": "2026-12-22",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.6。",
-    "[新增] 扩充内置辅因子库并完整嵌入主程序（33 个辅因子，HEM 含 IC6/DIOXY/CPDI/HIS 状态），不依赖外部资源目录。",
+    "[RELEASE] 4.0 主程序版本升级至 4.2.7。",
     "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 30.9,
-      "sha256": "07bf16fbfbb9a00929d9e7736653786f2a0469cf0d4d177a0ec6618e9bb26b92",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.7/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 31.0,
+      "sha256": "c9d5c309d17c99968488a09f9d62d1284bbe6ab59c3a4455b435e1573373a969",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 32398514
+      "size": 32458685
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 34.0,
-      "sha256": "323bca3e307fbadfc443f259b2359a885197b7d46c4631b387eb4167b50a27a7",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.7/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 34.1,
+      "sha256": "464abc2779b7518370ccf5bb6eae421de0f7a23d1a095ff02b213a0f8af3c6cf",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 35676756
+      "size": 35735895
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.6/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 33.6,
-      "sha256": "0156480ac1959c2a4b4083a328f75460138a58e61e58527f4341af88cd562af5",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.7/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 33.7,
+      "sha256": "1a15e14fefe64f6cbbbfafaefc364cc0954dec2c1e92b48005fc3d07a660bf24",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 35268903
+      "size": 35322946
     }
   },
   "versions": [
+    {
+      "version": "4.2.7",
+      "release_date": "2026-12-22",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.7。",
+        "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.7/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 31.0,
+          "sha256": "c9d5c309d17c99968488a09f9d62d1284bbe6ab59c3a4455b435e1573373a969",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 32458685
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.7/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 34.1,
+          "sha256": "464abc2779b7518370ccf5bb6eae421de0f7a23d1a095ff02b213a0f8af3c6cf",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 35735895
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.7/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 33.7,
+          "sha256": "1a15e14fefe64f6cbbbfafaefc364cc0954dec2c1e92b48005fc3d07a660bf24",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 35322946
+        }
+      }
+    },
     {
       "version": "4.2.6",
       "release_date": "2026-12-21",
