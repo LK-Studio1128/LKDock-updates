@@ -3,48 +3,46 @@
   "_usage": "修改 target 版本号后运行 python3 bump_version.py 即可同步所有文件",
   "versions": {
     "1.0": {
-      "target": "1.1.62",
+      "target": "1.2.14",
       "main_file": "main1.py",
       "min_version": "1.0.0",
       "has_linux": false,
       "changes": [
-        "[RELEASE] 主程序版本升级至 1.1.62。",
-        "[修复] 受体预处理 worker 改用 UUID 唯一标识，并为每个 worker 分配独立临时子目录，避免并行时 7.temp 同名文件互相覆盖。",
-        "[优化] 受体预处理并发上限支持 receptor_prep_max_workers 配置，默认按可用内存自适应（上限 24），提升多受体批量处理速度。"
+        "[RELEASE] 1.0 主程序版本升级至 1.2.14。",
+        "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
       ]
     },
     "2.0": {
-      "target": "2.1.62",
+      "target": "2.2.14",
       "main_file": "main2.py",
       "min_version": "2.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 主程序版本升级至 2.1.62。",
-        "[修复] 受体预处理 worker 改用 UUID 唯一标识，并为每个 worker 分配独立临时子目录，避免并行时 7.temp 同名文件互相覆盖。",
-        "[优化] 受体预处理并发上限支持 receptor_prep_max_workers 配置，默认按可用内存自适应（上限 24），提升多受体批量处理速度。"
+        "[RELEASE] 2.0 主程序版本升级至 2.2.14。",
+        "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
       ]
     },
     "3.0": {
-      "target": "3.1.62",
+      "target": "3.2.14",
       "main_file": "main3.py",
       "min_version": "3.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 主程序版本升级至 3.1.62。",
-        "[修复] 受体预处理 worker 改用 UUID 唯一标识，并为每个 worker 分配独立临时子目录，避免并行时 7.temp 同名文件互相覆盖。",
-        "[优化] 受体预处理并发上限支持 receptor_prep_max_workers 配置，默认按可用内存自适应（上限 24），提升多受体批量处理速度。"
+        "[RELEASE] 3.0 主程序版本升级至 3.2.14。",
+        "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
       ]
     },
     "4.0": {
-      "target": "4.1.67",
+      "target": "4.2.17",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 主程序版本升级至 4.1.67。",
-        "[修复] GPU-only（gmx_gpu_fallback=error）遇 CUDA #700/#719 或 NaN 时新增自救：丢弃被污染的 md.cpt，从干净 npt.gro 在 GPU 上以 h-bonds + 缩小步长重开生产段；仅把积分/约束（-update）放回 CPU，-nb/-pme/-bonded 仍在 GPU，不属于 CPU 回退。自救成功/失败分别给出 gpu_only_rescue_ok / mdrun_gpu_failed_no_cpu_fallback 诊断；整机 CPU 回退块只在 gmx_gpu_fallback=cpu/auto 时执行，避免 GPU-only 自救成功被误判为失败。",
-        "[新增] NVE + constraints=none 高风险门禁：生产段同时为 NVE 且无键约束时明确提示风险与建议（无恒温器耗散数值误差、无 SHAKE 约束 X-H 高频振动，长跑易发散至 NaN/CUDA 错误）。",
-        "[修复] 多肽封端失败不再被静默吞掉：失败会作为 peptide_capping_failed warning 上浮（如暂存 PDB 只读导致 Permission denied）。"
+        "[RELEASE] 4.0 主程序版本升级至 4.2.17。",
+        "[修复] MD 结果分析 RMSF 阶段去除冗余全原子扫描与临时清理轨迹，混合体系组分 RMSF 改为单次读取（2GB 上限自动回退）；TIFF 改 PNG 优先转换并减少重复字体扫描，新增分析目录级步骤追踪与版本日志，解决 38GB 级轨迹长时间无输出/闪退问题。",
+        "[修复] MD 配体抽取失败改为 fail-closed：缺失/空配体 SDF 在暂存与预检阶段立即阻断并跳过该体系，不再误报“已暂存 4/4”或“MD 预检通过”；修复旧 manifest 合并覆盖新配体元数据及旧拓扑错误残留的问题。",
+        "[修复] 纳入并保留 ODC1 非 ASCII 残基名（18β→18B）与 CONECT/ANISOU 重编号修复、TaCKB4-ABA 的 EM steep+刚水回退与最优坐标保留修复。",
+        "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256 与关键回归校验。"
       ]
     }
   }
