@@ -1,49 +1,92 @@
 {
-  "latest_version": "4.2.16",
-  "release_date": "2026-12-25",
+  "latest_version": "4.2.17",
+  "release_date": "2026-12-26",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.16。",
-    "[修复] 强化配体与复合物通用识别：完善 CCD 模板匹配、PDB/MOL2 键级与芳香化修复、缓存失效、多组分有机配体、金属配体保护，并修复非 ASCII PDB、CONECT/ANISOU 错位及原子重编号问题。",
-    "[新增] MD 离子溶剂化与配位分析：支持离子中心第一配位层快照、CIP/SSIP、配位数、配位寿命与几何统计，并将相关参数纳入缓存指纹。",
-    "[修复] 加固小分子混合体系结果分析：避免全溶剂 H 键寿命成键猜测崩溃，分摊 BLAS/OpenMP 线程，初始化 Windows COM MTA，优化 SASA 读取与绘图线程安全，并增加原生崩溃定位日志。",
-    "[优化] 大轨迹分析新增快速线性时间轴和 QC 帧抽样，避免重复全轨迹扫描；同时优化 RMSD-2D、聚类和超大体系内存路径。",
-    "[修复] MMPBSA 的 gmx trjconv 调用失败时自动使用 -cs complex_ref.pdb 重试，备份旧结果并生成可诊断日志。",
-    "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，并执行关键回归、目标平台实加载和云端 SHA256 校验。"
+    "[RELEASE] 4.0 主程序版本升级至 4.2.17。",
+    "[修复] MD 结果分析 RMSF 阶段去除冗余全原子扫描与临时清理轨迹，混合体系组分 RMSF 改为单次读取（2GB 上限自动回退）；TIFF 改 PNG 优先转换并减少重复字体扫描，新增分析目录级步骤追踪与版本日志，解决 38GB 级轨迹长时间无输出/闪退问题。",
+    "[修复] MD 配体抽取失败改为 fail-closed：缺失/空配体 SDF 在暂存与预检阶段立即阻断并跳过该体系，不再误报“已暂存 4/4”或“MD 预检通过”；修复旧 manifest 合并覆盖新配体元数据及旧拓扑错误残留的问题。",
+    "[修复] 纳入并保留 ODC1 非 ASCII 残基名（18β→18B）与 CONECT/ANISOU 重编号修复、TaCKB4-ABA 的 EM steep+刚水回退与最优坐标保留修复。",
+    "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256 与关键回归校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.16/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.17/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 31.8,
-      "sha256": "df39cb53be13a30574338b5f17da3130dcb93eb60702f0dc01e4bb8810e93313",
+      "sha256": "87f60383b028e4beff9c4917d3048a004c141329edb72596b0fea3abdbd65947",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 33327002
+      "size": 33388254
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.16/LKDock_v4.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.17/LKDock_v4.0_update_Win.zip",
       "file_size_mb": 33.9,
-      "sha256": "4b5040f116cf0058f2c8a870fe17664074331b40e38ac301275a48464246c04f",
+      "sha256": "31d09099cc5478974946236f23af55625ffae730f0e4d7e2ab0243b87a5c3ea3",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 35509124
+      "size": 35556811
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.16/LKDock_v4.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.17/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 35.3,
-      "sha256": "0b1727678b8cd24ed3502549d99427e584c916ccced5b119b427534f361653bd",
+      "sha256": "b466ec150ae76e63dbf5e7ad2b0ad6e70dcb793124748f8c6842bcdd4d361a4e",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 36962971
+      "size": 37014671
     }
   },
   "versions": [
+    {
+      "version": "4.2.17",
+      "release_date": "2026-12-26",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.17。",
+        "[修复] MD 结果分析 RMSF 阶段去除冗余全原子扫描与临时清理轨迹，混合体系组分 RMSF 改为单次读取（2GB 上限自动回退）；TIFF 改 PNG 优先转换并减少重复字体扫描，新增分析目录级步骤追踪与版本日志，解决 38GB 级轨迹长时间无输出/闪退问题。",
+        "[修复] MD 配体抽取失败改为 fail-closed：缺失/空配体 SDF 在暂存与预检阶段立即阻断并跳过该体系，不再误报“已暂存 4/4”或“MD 预检通过”；修复旧 manifest 合并覆盖新配体元数据及旧拓扑错误残留的问题。",
+        "[修复] 纳入并保留 ODC1 非 ASCII 残基名（18β→18B）与 CONECT/ANISOU 重编号修复、TaCKB4-ABA 的 EM steep+刚水回退与最优坐标保留修复。",
+        "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256 与关键回归校验。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.17/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 31.8,
+          "sha256": "87f60383b028e4beff9c4917d3048a004c141329edb72596b0fea3abdbd65947",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 33388254
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.17/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 33.9,
+          "sha256": "31d09099cc5478974946236f23af55625ffae730f0e4d7e2ab0243b87a5c3ea3",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 35556811
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.17/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 35.3,
+          "sha256": "b466ec150ae76e63dbf5e7ad2b0ad6e70dcb793124748f8c6842bcdd4d361a4e",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 37014671
+        }
+      }
+    },
     {
       "version": "4.2.16",
       "release_date": "2026-12-25",
