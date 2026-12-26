@@ -33,16 +33,17 @@
       ]
     },
     "4.0": {
-      "target": "4.2.17",
+      "target": "4.2.18",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 4.0 主程序版本升级至 4.2.17。",
-        "[修复] MD 结果分析 RMSF 阶段去除冗余全原子扫描与临时清理轨迹，混合体系组分 RMSF 改为单次读取（2GB 上限自动回退）；TIFF 改 PNG 优先转换并减少重复字体扫描，新增分析目录级步骤追踪与版本日志，解决 38GB 级轨迹长时间无输出/闪退问题。",
-        "[修复] MD 配体抽取失败改为 fail-closed：缺失/空配体 SDF 在暂存与预检阶段立即阻断并跳过该体系，不再误报“已暂存 4/4”或“MD 预检通过”；修复旧 manifest 合并覆盖新配体元数据及旧拓扑错误残留的问题。",
-        "[修复] 纳入并保留 ODC1 非 ASCII 残基名（18β→18B）与 CONECT/ANISOU 重编号修复、TaCKB4-ABA 的 EM steep+刚水回退与最优坐标保留修复。",
-        "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256 与关键回归校验。"
+        "[RELEASE] 4.0 主程序版本升级至 4.2.18。",
+        "[修复] MD 配体资产全链路 fail-closed：所有暂存/OpenMM/GROMACS/pocket-local 回退统一要求提取成功且 SDF 原子数>0；暂存前清理旧 ligand.sdf/receptor.pdb；预检阻断缺失蛋白或配体输入并持久化；旧 manifest 不再覆盖新配体元数据或残留旧配体失败 warning。",
+        "[修复] AM1-BCC 默认跳过阈值由 80 修正为 200 原子，避免 85 原子等药物样配体被静默降级为 Gasteiger 电荷；实测 85 原子 Benzoylmesaconine 完整 AM1-BCC 参数化成功。",
+        "[修复] 保留 ODC1 非 ASCII 残基名（18β→18B）与 CONECT/ANISOU 重编号修复、TaCKB4-ABA EM steep+刚水回退；OpenMM 路径新增 ligand_pose_error 阻断；过滤 GROMACS 结尾 fortune 行避免误报“errors detected”。",
+        "[修复] MD 结果分析 RMSF 阶段去除冗余全原子扫描与临时清理轨迹，TIFF 改 PNG 优先转换并减少重复字体扫描，新增分析目录级步骤追踪与版本日志。",
+        "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256、真实 AmberTools 参数化与真实 GROMACS 短跑验证。"
       ]
     }
   }
