@@ -1,48 +1,96 @@
 {
-  "latest_version": "4.2.18",
+  "latest_version": "4.2.19",
   "release_date": "2026-12-26",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.18。",
-    "[修复] MD 配体资产全链路 fail-closed：所有暂存/OpenMM/GROMACS/pocket-local 回退统一要求提取成功且 SDF 原子数>0；暂存前清理旧 ligand.sdf/receptor.pdb；预检阻断缺失蛋白或配体输入并持久化；旧 manifest 不再覆盖新配体元数据或残留旧配体失败 warning。",
-    "[修复] AM1-BCC 默认跳过阈值由 80 修正为 200 原子，避免 85 原子等药物样配体被静默降级为 Gasteiger 电荷；实测 85 原子 Benzoylmesaconine 完整 AM1-BCC 参数化成功。",
-    "[修复] 保留 ODC1 非 ASCII 残基名（18β→18B）与 CONECT/ANISOU 重编号修复、TaCKB4-ABA EM steep+刚水回退；OpenMM 路径新增 ligand_pose_error 阻断；过滤 GROMACS 结尾 fortune 行避免误报“errors detected”。",
-    "[修复] MD 结果分析 RMSF 阶段去除冗余全原子扫描与临时清理轨迹，TIFF 改 PNG 优先转换并减少重复字体扫描，新增分析目录级步骤追踪与版本日志。",
-    "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256、真实 AmberTools 参数化与真实 GROMACS 短跑验证。"
+    "[RELEASE] 4.0 主程序版本升级至 4.2.19。",
+    "[修复] 修复 GROMACS SMD/umbrella 的 pull-group pbcatom 误用组内序号的问题：现写入 index.ndx 同编号的全局原子号（2GFP 蛋白/水组由 48/1 修正为 735/29945），避免跨周期边界或大体系选错 PBC 参考原子。",
+    "[修复] 修复距离型 PLUMED SMD 初始 AT0 使用投影值、自定义选择组回退默认蛋白-配体组的问题：现按实际 A/B 组质心计算真实距离，并同步 OpenMM/GROMACS SMD 元数据、首帧 r0 与 GROMACS pull 首采样时间。",
+    "[修复] 预构建体系识别改为按 [ molecules ] 实际份数和坐标残基/肽链骨架判断，支持单链蛋白、通用 Complex、CHARMM-GUI 末端残基（NALA/CARG/CASP 等）及 PDB 三字符截断；忽略旧 12.md 输出，优先同目录坐标/tpr，避免旧结果遮蔽当前拓扑。",
+    "[修复] CHARMM-GUI 原生 PSF/PDB/PRM/RTF 转换支持多 RTF/PRM（蛋白/脂质/核酸多组分），增加 PSF/PDB 原子顺序与残基名兼容校验；../toppar 等越界 include 安全重写到运行目录内。",
+    "[修复] 外部预构建体系选择 OpenMM 时明确 fail-closed（当前仅支持 GROMACS），不再静默变成 missing_complex_pdb；预构建 EM 增加 Fmax 硬门禁与非收敛警告。",
+    "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256、真实 GROMACS/OpenMM 短跑、多体系/多模式回归验证。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.18/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 31.8,
-      "sha256": "e7f733817750ad69ac5f87c91fd8e0b322635c2f591d503ec17b37712ea997b9",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 32.2,
+      "sha256": "b0cf8b11454d59b748198bbc6bf9bbafb817dc8a0aea684a3346475ae7959902",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 33393125
+      "size": 33765703
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.18/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 33.9,
-      "sha256": "a97056a99c6a33ae153d77315bbfea68ee6f2899dd0ff80a6382614b5f5abe98",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 34.3,
+      "sha256": "d7c1105bd5b3247cfe49c3007f8f95cd71050c7fc9c1881a97e5bd78b760668e",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 35571985
+      "size": 35973872
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.18/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 35.3,
-      "sha256": "7ba5dbc2d457a6a0f5c41abfc8051a57aa784669f3561de70e6cf03baca370f2",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 35.7,
+      "sha256": "a83e6bf0438de239a37f7f30ef9300356a36c3ddd2544f8d9b55117be49e6c83",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 37025147
+      "size": 37458670
     }
   },
   "versions": [
+    {
+      "version": "4.2.19",
+      "release_date": "2026-12-26",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.19。",
+        "[修复] 修复 GROMACS SMD/umbrella 的 pull-group pbcatom 误用组内序号的问题：现写入 index.ndx 同编号的全局原子号（2GFP 蛋白/水组由 48/1 修正为 735/29945），避免跨周期边界或大体系选错 PBC 参考原子。",
+        "[修复] 修复距离型 PLUMED SMD 初始 AT0 使用投影值、自定义选择组回退默认蛋白-配体组的问题：现按实际 A/B 组质心计算真实距离，并同步 OpenMM/GROMACS SMD 元数据、首帧 r0 与 GROMACS pull 首采样时间。",
+        "[修复] 预构建体系识别改为按 [ molecules ] 实际份数和坐标残基/肽链骨架判断，支持单链蛋白、通用 Complex、CHARMM-GUI 末端残基（NALA/CARG/CASP 等）及 PDB 三字符截断；忽略旧 12.md 输出，优先同目录坐标/tpr，避免旧结果遮蔽当前拓扑。",
+        "[修复] CHARMM-GUI 原生 PSF/PDB/PRM/RTF 转换支持多 RTF/PRM（蛋白/脂质/核酸多组分），增加 PSF/PDB 原子顺序与残基名兼容校验；../toppar 等越界 include 安全重写到运行目录内。",
+        "[修复] 外部预构建体系选择 OpenMM 时明确 fail-closed（当前仅支持 GROMACS），不再静默变成 missing_complex_pdb；预构建 EM 增加 Fmax 硬门禁与非收敛警告。",
+        "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256、真实 GROMACS/OpenMM 短跑、多体系/多模式回归验证。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 32.2,
+          "sha256": "b0cf8b11454d59b748198bbc6bf9bbafb817dc8a0aea684a3346475ae7959902",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 33765703
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 34.3,
+          "sha256": "d7c1105bd5b3247cfe49c3007f8f95cd71050c7fc9c1881a97e5bd78b760668e",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 35973872
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 35.7,
+          "sha256": "a83e6bf0438de239a37f7f30ef9300356a36c3ddd2544f8d9b55117be49e6c83",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 37458670
+        }
+      }
+    },
     {
       "version": "4.2.18",
       "release_date": "2026-12-26",
