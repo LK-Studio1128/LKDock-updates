@@ -1,49 +1,96 @@
 {
-  "latest_version": "4.2.19",
-  "release_date": "2026-12-26",
+  "latest_version": "4.2.20",
+  "release_date": "2026-12-27",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.19。",
-    "[修复] 修复 GROMACS SMD/umbrella 的 pull-group pbcatom 误用组内序号的问题：现写入 index.ndx 同编号的全局原子号（2GFP 蛋白/水组由 48/1 修正为 735/29945），避免跨周期边界或大体系选错 PBC 参考原子。",
-    "[修复] 修复距离型 PLUMED SMD 初始 AT0 使用投影值、自定义选择组回退默认蛋白-配体组的问题：现按实际 A/B 组质心计算真实距离，并同步 OpenMM/GROMACS SMD 元数据、首帧 r0 与 GROMACS pull 首采样时间。",
-    "[修复] 预构建体系识别改为按 [ molecules ] 实际份数和坐标残基/肽链骨架判断，支持单链蛋白、通用 Complex、CHARMM-GUI 末端残基（NALA/CARG/CASP 等）及 PDB 三字符截断；忽略旧 12.md 输出，优先同目录坐标/tpr，避免旧结果遮蔽当前拓扑。",
-    "[修复] CHARMM-GUI 原生 PSF/PDB/PRM/RTF 转换支持多 RTF/PRM（蛋白/脂质/核酸多组分），增加 PSF/PDB 原子顺序与残基名兼容校验；../toppar 等越界 include 安全重写到运行目录内。",
-    "[修复] 外部预构建体系选择 OpenMM 时明确 fail-closed（当前仅支持 GROMACS），不再静默变成 missing_complex_pdb；预构建 EM 增加 Fmax 硬门禁与非收敛警告。",
-    "[优化] Windows、Linux、macOS 三平台主程序统一重新编译，重新生成更新包并执行 SHA256、真实 GROMACS/OpenMM 短跑、多体系/多模式回归验证。"
+    "[RELEASE] 4.0 主程序版本升级至 4.2.20。",
+    "[新增] MM-PBSA/GBSA 专用采样窗口：新增 mmpbsa_window_independent、mmpbsa_auto_window、mmpbsa_auto_window_rmsd_tol_A、mmpbsa_start_ns、mmpbsa_end_ns，可单独设置 MM-PBSA 的自动平衡区或手动起止时间，不再改动 RMSD/RMSF/Rg/SASA/H-bond 等全部分析窗口。",
+    "[兼容] 未勾选“启用 MM-PBSA 独立窗口”时，MM-PBSA 继续继承全部分析时间窗口，旧配置和既有结果语义保持不变。",
+    "[适配] Method A 的 gmx_MMPBSA 抽帧、PB 重试、GB 回退和逐配体路径均使用 MM-PBSA 专用窗口；Method B/自组装从原始轨迹重建独立窗口 Universe，避免误用结构分析窗口。",
+    "[完善] analysis_summary、actual_md_config、free_energy_summary、MM-PBSA 参数表和 HTML/Markdown/PDF/DOCX 方法段分别记录全部分析窗口与 MM-PBSA 独立/继承窗口。",
+    "[界面] Windows/macOS Tk 与 Linux PyQt 均新增独立开关、作用范围标注、自动检测和手动起止控件，并修复 Win/Mac Tk 行号冲突导致的控件重叠。",
+    "[优化] Windows、Linux、macOS 三平台统一编译，并执行三平台真实轨迹窗口测试、UI 保存回显、编译模块功能烟测和云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 32.2,
-      "sha256": "b0cf8b11454d59b748198bbc6bf9bbafb817dc8a0aea684a3346475ae7959902",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 32.3,
+      "sha256": "cab912b2ce743f388e56425cc0f116edd0098577a0807e53579895f4adcf321f",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 33765703
+      "size": 33822646
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 34.3,
-      "sha256": "d7c1105bd5b3247cfe49c3007f8f95cd71050c7fc9c1881a97e5bd78b760668e",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 34.4,
+      "sha256": "fb0b4d646dcd30eed0ca1f13e61449a9cd43f0e55f9691945ca797a4883cf209",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 35973872
+      "size": 36030435
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.19/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 35.7,
-      "sha256": "a83e6bf0438de239a37f7f30ef9300356a36c3ddd2544f8d9b55117be49e6c83",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 35.8,
+      "sha256": "2d514f8a0179994c01a502be5d946462b2495d7a63325c7432fd3cd3d59cedae",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 37458670
+      "size": 37506152
     }
   },
   "versions": [
+    {
+      "version": "4.2.20",
+      "release_date": "2026-12-27",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.20。",
+        "[新增] MM-PBSA/GBSA 专用采样窗口：新增 mmpbsa_window_independent、mmpbsa_auto_window、mmpbsa_auto_window_rmsd_tol_A、mmpbsa_start_ns、mmpbsa_end_ns，可单独设置 MM-PBSA 的自动平衡区或手动起止时间，不再改动 RMSD/RMSF/Rg/SASA/H-bond 等全部分析窗口。",
+        "[兼容] 未勾选“启用 MM-PBSA 独立窗口”时，MM-PBSA 继续继承全部分析时间窗口，旧配置和既有结果语义保持不变。",
+        "[适配] Method A 的 gmx_MMPBSA 抽帧、PB 重试、GB 回退和逐配体路径均使用 MM-PBSA 专用窗口；Method B/自组装从原始轨迹重建独立窗口 Universe，避免误用结构分析窗口。",
+        "[完善] analysis_summary、actual_md_config、free_energy_summary、MM-PBSA 参数表和 HTML/Markdown/PDF/DOCX 方法段分别记录全部分析窗口与 MM-PBSA 独立/继承窗口。",
+        "[界面] Windows/macOS Tk 与 Linux PyQt 均新增独立开关、作用范围标注、自动检测和手动起止控件，并修复 Win/Mac Tk 行号冲突导致的控件重叠。",
+        "[优化] Windows、Linux、macOS 三平台统一编译，并执行三平台真实轨迹窗口测试、UI 保存回显、编译模块功能烟测和云端 SHA256 校验。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 32.3,
+          "sha256": "cab912b2ce743f388e56425cc0f116edd0098577a0807e53579895f4adcf321f",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 33822646
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 34.4,
+          "sha256": "fb0b4d646dcd30eed0ca1f13e61449a9cd43f0e55f9691945ca797a4883cf209",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 36030435
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 35.8,
+          "sha256": "2d514f8a0179994c01a502be5d946462b2495d7a63325c7432fd3cd3d59cedae",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 37506152
+        }
+      }
+    },
     {
       "version": "4.2.19",
       "release_date": "2026-12-26",
