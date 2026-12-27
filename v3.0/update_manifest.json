@@ -1,44 +1,90 @@
 {
-  "latest_version": "3.2.14",
-  "release_date": "2026-12-24",
+  "latest_version": "3.2.21",
+  "release_date": "2026-12-27",
   "min_version_required": "3.0.0",
   "changes": [
-    "[RELEASE] 3.0 主程序版本升级至 3.2.14。",
-    "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
+    "[RELEASE] 3.0 主程序版本升级至 3.2.21。",
+    "[修复] 修复 ChEMBL 配体下载结果被误判失败的问题：增加 SDF 完整性校验（M  END、$$$$ 结尾、可解析分子），支持校验失败时自动重试，并保留真实下载错误信息。",
+    "[验证] 11 个平台主程序均完成真实 ChEMBL 下载、缓存命中和下游 SDF/配体预处理/对接链路验证。",
+    "[优化] 对应平台主程序统一重新编译，并执行版本实加载、关键回归和云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.14/LKDock_v3.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Mac.zip",
       "file_size_mb": 10.9,
-      "sha256": "665c4b4a6889f3178370117ceac769b245e10917607f89e91889bb2b482456ca",
+      "sha256": "52b0a70c028ea4f2cc4474f384061a55316c1c239416c69cbc1ff22a85e24832",
       "files_to_replace": [
         "main3.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 11400025
+      "size": 11402377
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.14/LKDock_v3.0_update_Win.zip",
-      "file_size_mb": 12.2,
-      "sha256": "88c3872eb5f25cac4d3ba70347b4e233df320254944b52e757d49e329c5ddd95",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Win.zip",
+      "file_size_mb": 11.7,
+      "sha256": "6eaaa25dee025fd543f1814b5666445b22205bfee029208ce36a53fc070da2d1",
       "files_to_replace": [
         "main3.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 12769123
+      "size": 12317731
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.14/LKDock_v3.0_update_Linux.zip",
-      "file_size_mb": 11.8,
-      "sha256": "5fc58a94ac8e9f4c455a2167ae25445914699b60f882e129c7a8aefa8e605505",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Linux.zip",
+      "file_size_mb": 11.9,
+      "sha256": "f44a7d9d78c0e01292887165607904e5417fc67e1297a8aa1a4b8976ccb23cbe",
       "files_to_replace": [
         "main3.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 12361223
+      "size": 12515824
     }
   },
   "versions": [
+    {
+      "version": "3.2.21",
+      "release_date": "2026-12-27",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 3.0 主程序版本升级至 3.2.21。",
+        "[修复] 修复 ChEMBL 配体下载结果被误判失败的问题：增加 SDF 完整性校验（M  END、$$$$ 结尾、可解析分子），支持校验失败时自动重试，并保留真实下载错误信息。",
+        "[验证] 11 个平台主程序均完成真实 ChEMBL 下载、缓存命中和下游 SDF/配体预处理/对接链路验证。",
+        "[优化] 对应平台主程序统一重新编译，并执行版本实加载、关键回归和云端 SHA256 校验。"
+      ],
+      "min_from_version": "3.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Mac.zip",
+          "file_size_mb": 10.9,
+          "sha256": "52b0a70c028ea4f2cc4474f384061a55316c1c239416c69cbc1ff22a85e24832",
+          "files_to_replace": [
+            "main3.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 11402377
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Win.zip",
+          "file_size_mb": 11.7,
+          "sha256": "6eaaa25dee025fd543f1814b5666445b22205bfee029208ce36a53fc070da2d1",
+          "files_to_replace": [
+            "main3.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 12317731
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Linux.zip",
+          "file_size_mb": 11.9,
+          "sha256": "f44a7d9d78c0e01292887165607904e5417fc67e1297a8aa1a4b8976ccb23cbe",
+          "files_to_replace": [
+            "main3.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 12515824
+        }
+      }
+    },
     {
       "version": "3.2.14",
       "release_date": "2026-12-24",

@@ -1,49 +1,92 @@
 {
-  "latest_version": "4.2.20",
+  "latest_version": "4.2.21",
   "release_date": "2026-12-27",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.20。",
-    "[新增] MM-PBSA/GBSA 专用采样窗口：新增 mmpbsa_window_independent、mmpbsa_auto_window、mmpbsa_auto_window_rmsd_tol_A、mmpbsa_start_ns、mmpbsa_end_ns，可单独设置 MM-PBSA 的自动平衡区或手动起止时间，不再改动 RMSD/RMSF/Rg/SASA/H-bond 等全部分析窗口。",
-    "[兼容] 未勾选“启用 MM-PBSA 独立窗口”时，MM-PBSA 继续继承全部分析时间窗口，旧配置和既有结果语义保持不变。",
-    "[适配] Method A 的 gmx_MMPBSA 抽帧、PB 重试、GB 回退和逐配体路径均使用 MM-PBSA 专用窗口；Method B/自组装从原始轨迹重建独立窗口 Universe，避免误用结构分析窗口。",
-    "[完善] analysis_summary、actual_md_config、free_energy_summary、MM-PBSA 参数表和 HTML/Markdown/PDF/DOCX 方法段分别记录全部分析窗口与 MM-PBSA 独立/继承窗口。",
-    "[界面] Windows/macOS Tk 与 Linux PyQt 均新增独立开关、作用范围标注、自动检测和手动起止控件，并修复 Win/Mac Tk 行号冲突导致的控件重叠。",
-    "[优化] Windows、Linux、macOS 三平台统一编译，并执行三平台真实轨迹窗口测试、UI 保存回显、编译模块功能烟测和云端 SHA256 校验。"
+    "[RELEASE] 4.0 主程序版本升级至 4.2.21。",
+    "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口：可独立设置自动平衡区或手动起止时间，只影响 MM-PBSA/GBSA，不影响 RMSD/RMSF/Rg/SASA/H-bond 等全部分析；未启用时继续继承全部分析窗口。",
+    "[新增] 新增 7 项通道/孔道 P0 分析，包括孔道轴、逐残基孔道占据、局部通道几何、配体取向/驻留、膜叶法向和 SMD 孔道轴适配，并纳入分析元数据、参数表、缓存指纹和 HTML/Markdown/DOCX/PDF 报告。",
+    "[修复] 修复 ChEMBL 配体下载结果被误判失败的问题：增加 SDF 完整性校验（M  END、$$$$ 结尾、可解析分子），支持校验失败时自动重试，并保留真实下载错误信息。",
+    "[验证] 完成 1 ns 真实膜蛋白轨迹、多体系报告、UI、ChEMBL 下载、MM-PBSA 专用窗口和三平台实加载回归；Windows、Linux、macOS 主程序统一重新编译。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 32.3,
-      "sha256": "cab912b2ce743f388e56425cc0f116edd0098577a0807e53579895f4adcf321f",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 32.4,
+      "sha256": "9c09220ac353fdce92fbc788f0b6ec598c1e9fe04ef50546f7c02b91a862f49d",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 33822646
+      "size": 34020282
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 34.4,
-      "sha256": "fb0b4d646dcd30eed0ca1f13e61449a9cd43f0e55f9691945ca797a4883cf209",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 34.6,
+      "sha256": "3ae834941a88d112f9accc1cbadb9c21e03011f4669a107c69aa5438e548f19f",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 36030435
+      "size": 36238690
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.20/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 35.8,
-      "sha256": "2d514f8a0179994c01a502be5d946462b2495d7a63325c7432fd3cd3d59cedae",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 36.0,
+      "sha256": "9146fa5dcf88e0713576e0a3a20e0884b57e71bb2383e80303be76c15f661a77",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 37506152
+      "size": 37730800
     }
   },
   "versions": [
+    {
+      "version": "4.2.21",
+      "release_date": "2026-12-27",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.21。",
+        "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口：可独立设置自动平衡区或手动起止时间，只影响 MM-PBSA/GBSA，不影响 RMSD/RMSF/Rg/SASA/H-bond 等全部分析；未启用时继续继承全部分析窗口。",
+        "[新增] 新增 7 项通道/孔道 P0 分析，包括孔道轴、逐残基孔道占据、局部通道几何、配体取向/驻留、膜叶法向和 SMD 孔道轴适配，并纳入分析元数据、参数表、缓存指纹和 HTML/Markdown/DOCX/PDF 报告。",
+        "[修复] 修复 ChEMBL 配体下载结果被误判失败的问题：增加 SDF 完整性校验（M  END、$$$$ 结尾、可解析分子），支持校验失败时自动重试，并保留真实下载错误信息。",
+        "[验证] 完成 1 ns 真实膜蛋白轨迹、多体系报告、UI、ChEMBL 下载、MM-PBSA 专用窗口和三平台实加载回归；Windows、Linux、macOS 主程序统一重新编译。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 32.4,
+          "sha256": "9c09220ac353fdce92fbc788f0b6ec598c1e9fe04ef50546f7c02b91a862f49d",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 34020282
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 34.6,
+          "sha256": "3ae834941a88d112f9accc1cbadb9c21e03011f4669a107c69aa5438e548f19f",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 36238690
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 36.0,
+          "sha256": "9146fa5dcf88e0713576e0a3a20e0884b57e71bb2383e80303be76c15f661a77",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 37730800
+        }
+      }
+    },
     {
       "version": "4.2.20",
       "release_date": "2026-12-27",

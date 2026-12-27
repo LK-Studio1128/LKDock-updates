@@ -1,34 +1,36 @@
 {
-  "latest_version": "1.2.14",
-  "release_date": "2026-12-24",
+  "latest_version": "1.2.21",
+  "release_date": "2026-12-27",
   "min_version_required": "1.0.0",
   "changes": [
-    "[RELEASE] 1.0 主程序版本升级至 1.2.14。",
-    "[优化] 三平台增量模块统一重新编译并通过本地/云端 SHA256 校验。"
+    "[RELEASE] 1.0 主程序版本升级至 1.2.21。",
+    "[修复] 修复 ChEMBL 配体下载结果被误判失败的问题：增加 SDF 完整性校验（M  END、$$$$ 结尾、可解析分子），支持校验失败时自动重试，并保留真实下载错误信息。",
+    "[验证] 11 个平台主程序均完成真实 ChEMBL 下载、缓存命中和下游 SDF/配体预处理/对接链路验证。",
+    "[优化] 对应平台主程序统一重新编译，并执行版本实加载、关键回归和云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.14/LKDock_v1.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.21/LKDock_v1.0_update_Mac.zip",
       "file_size_mb": 2.9,
-      "sha256": "4c4cc65072e2e10e885f8819a6395446562986298c20ece45cce1dd88b12cb23",
+      "sha256": "671f1d1c667887a1d16f8ef5cf4f0fa63f5ec8c431419d6dd87b0a47cc5b227b",
       "files_to_replace": [
         "main1.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 3038869
+      "size": 3043627
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.14/LKDock_v1.0_update_Win.zip",
-      "file_size_mb": 3.6,
-      "sha256": "9a168a532f72eb0359aa32feead124325e7b931e4175acfc3abe6f2c96cd1481",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.21/LKDock_v1.0_update_Win.zip",
+      "file_size_mb": 3.5,
+      "sha256": "cb667029f8881a3a4fe07dec11d1abd8d07129f76aaf6e3ccb6f9e34d8e3a5ff",
       "files_to_replace": [
         "main1.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 3764150
+      "size": 3649549
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.14/LKDock_v1.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.21/LKDock_v1.0_update_Linux.zip",
       "file_size_mb": 0,
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "files_to_replace": [
@@ -38,6 +40,49 @@
     }
   },
   "versions": [
+    {
+      "version": "1.2.21",
+      "release_date": "2026-12-27",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 1.0 主程序版本升级至 1.2.21。",
+        "[修复] 修复 ChEMBL 配体下载结果被误判失败的问题：增加 SDF 完整性校验（M  END、$$$$ 结尾、可解析分子），支持校验失败时自动重试，并保留真实下载错误信息。",
+        "[验证] 11 个平台主程序均完成真实 ChEMBL 下载、缓存命中和下游 SDF/配体预处理/对接链路验证。",
+        "[优化] 对应平台主程序统一重新编译，并执行版本实加载、关键回归和云端 SHA256 校验。"
+      ],
+      "min_from_version": "1.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.21/LKDock_v1.0_update_Mac.zip",
+          "file_size_mb": 2.9,
+          "sha256": "671f1d1c667887a1d16f8ef5cf4f0fa63f5ec8c431419d6dd87b0a47cc5b227b",
+          "files_to_replace": [
+            "main1.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 3043627
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.21/LKDock_v1.0_update_Win.zip",
+          "file_size_mb": 3.5,
+          "sha256": "cb667029f8881a3a4fe07dec11d1abd8d07129f76aaf6e3ccb6f9e34d8e3a5ff",
+          "files_to_replace": [
+            "main1.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 3649549
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v1.2.21/LKDock_v1.0_update_Linux.zip",
+          "file_size_mb": 0,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "files_to_replace": [
+            "main1"
+          ],
+          "python_version": "3.11"
+        }
+      }
+    },
     {
       "version": "1.2.14",
       "release_date": "2026-12-24",
