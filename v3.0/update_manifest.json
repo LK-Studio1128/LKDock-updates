@@ -1,46 +1,94 @@
 {
-  "latest_version": "3.2.21",
-  "release_date": "2026-12-27",
+  "latest_version": "3.2.23",
+  "release_date": "2026-12-28",
   "min_version_required": "3.0.0",
   "changes": [
-    "[RELEASE] 3.0 主程序版本升级至 3.2.21。",
-    "[修复] 修复 ChEMBL 配体下载结果被误判失败的问题：增加 SDF 完整性校验（M  END、$$$$ 结尾、可解析分子），支持校验失败时自动重试，并保留真实下载错误信息。",
-    "[验证] 11 个平台主程序均完成真实 ChEMBL 下载、缓存命中和下游 SDF/配体预处理/对接链路验证。",
-    "[优化] 对应平台主程序统一重新编译，并执行版本实加载、关键回归和云端 SHA256 校验。"
+    "[RELEASE] 3.0 主程序版本升级至 3.2.23。",
+    "[新增] 集成 Broad Repurposing Hub + Broad LINCS/CMap 配体数据库：支持 BRD 编号、完整 sample ID、化合物名称和已弃用 broad_id 查询；首次查询自动下载并缓存注释表，结果包含来源、PubChem CID 与 InChIKey。",
+    "[新增] Broad 配体下载：优先按 PubChem CID 获取 SDF，回退 SMILES 生成 2D SDF，并接入既有 SDF 完整性校验、配体列表读取和下载分发流程。",
+    "[修复] ChEMBL 名称查询改为 pref_name/同义词精确匹配并逐条核对候选，不再盲取全文检索第一条，不再把不同 BRD 名称误配成同一 CHEMBL ID。",
+    "[验证] 11 个平台主程序完成真实 Broad 查询/下载和 ChEMBL 精确查询验收。",
+    "[优化] 对应平台主程序统一重新编译，并执行版本实加载与云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.23/LKDock_v3.0_update_Mac.zip",
       "file_size_mb": 10.9,
-      "sha256": "52b0a70c028ea4f2cc4474f384061a55316c1c239416c69cbc1ff22a85e24832",
+      "sha256": "afd56d01db80ee97d09e75318e9dce1890dd9937223095b9f4dc1dce6031964c",
       "files_to_replace": [
         "main3.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 11402377
+      "size": 11442011
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Win.zip",
-      "file_size_mb": 11.7,
-      "sha256": "6eaaa25dee025fd543f1814b5666445b22205bfee029208ce36a53fc070da2d1",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.23/LKDock_v3.0_update_Win.zip",
+      "file_size_mb": 11.8,
+      "sha256": "7f21da03e37425a9dd402ebdacc929847ad9bd49f032316e35446bbc3ff77ba7",
       "files_to_replace": [
         "main3.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 12317731
+      "size": 12365155
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.21/LKDock_v3.0_update_Linux.zip",
-      "file_size_mb": 11.9,
-      "sha256": "f44a7d9d78c0e01292887165607904e5417fc67e1297a8aa1a4b8976ccb23cbe",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.23/LKDock_v3.0_update_Linux.zip",
+      "file_size_mb": 12.0,
+      "sha256": "aaede6cfd105d22ebb20bd052ff48154a5e39f147289295ab9dc43f95ad21b31",
       "files_to_replace": [
         "main3.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 12515824
+      "size": 12565597
     }
   },
   "versions": [
+    {
+      "version": "3.2.23",
+      "release_date": "2026-12-28",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 3.0 主程序版本升级至 3.2.23。",
+        "[新增] 集成 Broad Repurposing Hub + Broad LINCS/CMap 配体数据库：支持 BRD 编号、完整 sample ID、化合物名称和已弃用 broad_id 查询；首次查询自动下载并缓存注释表，结果包含来源、PubChem CID 与 InChIKey。",
+        "[新增] Broad 配体下载：优先按 PubChem CID 获取 SDF，回退 SMILES 生成 2D SDF，并接入既有 SDF 完整性校验、配体列表读取和下载分发流程。",
+        "[修复] ChEMBL 名称查询改为 pref_name/同义词精确匹配并逐条核对候选，不再盲取全文检索第一条，不再把不同 BRD 名称误配成同一 CHEMBL ID。",
+        "[验证] 11 个平台主程序完成真实 Broad 查询/下载和 ChEMBL 精确查询验收。",
+        "[优化] 对应平台主程序统一重新编译，并执行版本实加载与云端 SHA256 校验。"
+      ],
+      "min_from_version": "3.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.23/LKDock_v3.0_update_Mac.zip",
+          "file_size_mb": 10.9,
+          "sha256": "afd56d01db80ee97d09e75318e9dce1890dd9937223095b9f4dc1dce6031964c",
+          "files_to_replace": [
+            "main3.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 11442011
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.23/LKDock_v3.0_update_Win.zip",
+          "file_size_mb": 11.8,
+          "sha256": "7f21da03e37425a9dd402ebdacc929847ad9bd49f032316e35446bbc3ff77ba7",
+          "files_to_replace": [
+            "main3.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 12365155
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v3.2.23/LKDock_v3.0_update_Linux.zip",
+          "file_size_mb": 12.0,
+          "sha256": "aaede6cfd105d22ebb20bd052ff48154a5e39f147289295ab9dc43f95ad21b31",
+          "files_to_replace": [
+            "main3.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 12565597
+        }
+      }
+    },
     {
       "version": "3.2.21",
       "release_date": "2026-12-27",

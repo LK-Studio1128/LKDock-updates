@@ -1,50 +1,96 @@
 {
-  "latest_version": "4.2.22",
+  "latest_version": "4.2.23",
   "release_date": "2026-12-28",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.22。",
-    "[修复] 重写 MM-PBSA/gmx_MMPBSA 活动看门狗：按 stdout、日志和 mdout 帧增长判断真实进度，避免静默输出被误判卡死；真实停滞时终止完整进程树（含 sander 子进程），并保留可恢复诊断。",
-    "[修复] MM-PBSA 报告不再因收敛差、采样偏少、轨迹抽帧等提示性 warning 排除整项结果；真实失败仍会正确标记。熵不可靠时提示“不可靠”，不再错误判成不利结合。",
-    "[修复] 报告优先采用模拟阶段记录的 GROMACS 版本，避免换机后误用当前分析机版本，保证方法学溯源一致。",
-    "[优化] MD/PyMOL 全局 DPI 与像素尺寸统一，新增方形像素计算及全路径适配；DOCX/PDF 文档图像不再固定压成 1200 px/150 DPI。",
-    "[修复] 报告生成时过滤未实际采用的字体回退警告，避免跨主机或缺少字体时污染分析有效性。",
-    "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口、P0 通道/孔道分析和 ChEMBL 下载完整性修复。",
-    "[优化] Windows、Linux、macOS 三平台统一重新编译，并执行活动看门狗、报告/DPI 回归、目标平台实加载和云端 SHA256 校验。"
+    "[RELEASE] 4.0 主程序版本升级至 4.2.23。",
+    "[新增] 集成 Broad Repurposing Hub + Broad LINCS/CMap 配体数据库：支持 BRD 编号、完整 sample ID、化合物名称和已弃用 broad_id 查询；首次查询自动下载并缓存注释表，结果包含来源、PubChem CID 与 InChIKey。",
+    "[新增] Broad 配体下载：优先按 PubChem CID 获取 SDF，回退 SMILES 生成 2D SDF，并接入既有 SDF 完整性校验、配体列表读取和下载分发流程。",
+    "[修复] ChEMBL 名称查询改为 pref_name/同义词精确匹配并逐条核对候选，不再盲取全文检索第一条，不再把不同 BRD 名称误配成同一 CHEMBL ID。",
+    "[验证] 11 个平台主程序完成真实 Broad 查询/下载和 ChEMBL 精确查询验收。",
+    "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口、gmx_MMPBSA 活动看门狗、P0 通道/孔道分析和全局 DPI/报告溯源修复。",
+    "[优化] Windows、Linux、macOS 三平台统一重新编译，并执行 Broad/ChEMBL 查询下载、编译模块实加载和云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.23/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 32.5,
-      "sha256": "7714116114bf989e7960cc178a7cff887323210f81632ce9d956e8a6a73f98b8",
+      "sha256": "5bb2fce0280a70bbcccbbfac1b9976a515e8f902ffc4fe18d79622b07b04b16b",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 34086747
+      "size": 34119309
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 34.6,
-      "sha256": "a0cc36e32ef03ae2d48b983295f849e8c17ed9ee56a086989a920b068b5571ba",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.23/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 34.7,
+      "sha256": "f1467e12c41136024604ec9608a810eff703453a6837718d4c1f854a62767366",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 36291699
+      "size": 36349030
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 36.0,
-      "sha256": "28c9a155c2927479e92f90feb9641ba2215d5d6595a310e3601095424f02e9d1",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.23/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 36.1,
+      "sha256": "65e659718eca485d9d2a73bda53183d9ca4298a8828b28de22b7f31a0253f84c",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 37792266
+      "size": 37842869
     }
   },
   "versions": [
+    {
+      "version": "4.2.23",
+      "release_date": "2026-12-28",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.23。",
+        "[新增] 集成 Broad Repurposing Hub + Broad LINCS/CMap 配体数据库：支持 BRD 编号、完整 sample ID、化合物名称和已弃用 broad_id 查询；首次查询自动下载并缓存注释表，结果包含来源、PubChem CID 与 InChIKey。",
+        "[新增] Broad 配体下载：优先按 PubChem CID 获取 SDF，回退 SMILES 生成 2D SDF，并接入既有 SDF 完整性校验、配体列表读取和下载分发流程。",
+        "[修复] ChEMBL 名称查询改为 pref_name/同义词精确匹配并逐条核对候选，不再盲取全文检索第一条，不再把不同 BRD 名称误配成同一 CHEMBL ID。",
+        "[验证] 11 个平台主程序完成真实 Broad 查询/下载和 ChEMBL 精确查询验收。",
+        "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口、gmx_MMPBSA 活动看门狗、P0 通道/孔道分析和全局 DPI/报告溯源修复。",
+        "[优化] Windows、Linux、macOS 三平台统一重新编译，并执行 Broad/ChEMBL 查询下载、编译模块实加载和云端 SHA256 校验。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.23/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 32.5,
+          "sha256": "5bb2fce0280a70bbcccbbfac1b9976a515e8f902ffc4fe18d79622b07b04b16b",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 34119309
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.23/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 34.7,
+          "sha256": "f1467e12c41136024604ec9608a810eff703453a6837718d4c1f854a62767366",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 36349030
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.23/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 36.1,
+          "sha256": "65e659718eca485d9d2a73bda53183d9ca4298a8828b28de22b7f31a0253f84c",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 37842869
+        }
+      }
+    },
     {
       "version": "4.2.22",
       "release_date": "2026-12-28",
