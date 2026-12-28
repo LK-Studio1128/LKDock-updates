@@ -1,47 +1,98 @@
 {
-  "latest_version": "4.2.21",
-  "release_date": "2026-12-27",
+  "latest_version": "4.2.22",
+  "release_date": "2026-12-28",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.21。",
-    "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口：可独立设置自动平衡区或手动起止时间，只影响 MM-PBSA/GBSA，不影响 RMSD/RMSF/Rg/SASA/H-bond 等全部分析；未启用时继续继承全部分析窗口。",
-    "[新增] 新增 7 项通道/孔道 P0 分析，包括孔道轴、逐残基孔道占据、局部通道几何、配体取向/驻留、膜叶法向和 SMD 孔道轴适配，并纳入分析元数据、参数表、缓存指纹和 HTML/Markdown/DOCX/PDF 报告。",
-    "[修复] 修复 ChEMBL 配体下载结果被误判失败的问题：增加 SDF 完整性校验（M  END、$$$$ 结尾、可解析分子），支持校验失败时自动重试，并保留真实下载错误信息。",
-    "[验证] 完成 1 ns 真实膜蛋白轨迹、多体系报告、UI、ChEMBL 下载、MM-PBSA 专用窗口和三平台实加载回归；Windows、Linux、macOS 主程序统一重新编译。"
+    "[RELEASE] 4.0 主程序版本升级至 4.2.22。",
+    "[修复] 重写 MM-PBSA/gmx_MMPBSA 活动看门狗：按 stdout、日志和 mdout 帧增长判断真实进度，避免静默输出被误判卡死；真实停滞时终止完整进程树（含 sander 子进程），并保留可恢复诊断。",
+    "[修复] MM-PBSA 报告不再因收敛差、采样偏少、轨迹抽帧等提示性 warning 排除整项结果；真实失败仍会正确标记。熵不可靠时提示“不可靠”，不再错误判成不利结合。",
+    "[修复] 报告优先采用模拟阶段记录的 GROMACS 版本，避免换机后误用当前分析机版本，保证方法学溯源一致。",
+    "[优化] MD/PyMOL 全局 DPI 与像素尺寸统一，新增方形像素计算及全路径适配；DOCX/PDF 文档图像不再固定压成 1200 px/150 DPI。",
+    "[修复] 报告生成时过滤未实际采用的字体回退警告，避免跨主机或缺少字体时污染分析有效性。",
+    "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口、P0 通道/孔道分析和 ChEMBL 下载完整性修复。",
+    "[优化] Windows、Linux、macOS 三平台统一重新编译，并执行活动看门狗、报告/DPI 回归、目标平台实加载和云端 SHA256 校验。"
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Mac.zip",
-      "file_size_mb": 32.4,
-      "sha256": "9c09220ac353fdce92fbc788f0b6ec598c1e9fe04ef50546f7c02b91a862f49d",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Mac.zip",
+      "file_size_mb": 32.5,
+      "sha256": "7714116114bf989e7960cc178a7cff887323210f81632ce9d956e8a6a73f98b8",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 34020282
+      "size": 34086747
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Win.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Win.zip",
       "file_size_mb": 34.6,
-      "sha256": "3ae834941a88d112f9accc1cbadb9c21e03011f4669a107c69aa5438e548f19f",
+      "sha256": "a0cc36e32ef03ae2d48b983295f849e8c17ed9ee56a086989a920b068b5571ba",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 36238690
+      "size": 36291699
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.21/LKDock_v4.0_update_Linux.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Linux.zip",
       "file_size_mb": 36.0,
-      "sha256": "9146fa5dcf88e0713576e0a3a20e0884b57e71bb2383e80303be76c15f661a77",
+      "sha256": "28c9a155c2927479e92f90feb9641ba2215d5d6595a310e3601095424f02e9d1",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 37730800
+      "size": 37792266
     }
   },
   "versions": [
+    {
+      "version": "4.2.22",
+      "release_date": "2026-12-28",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.22。",
+        "[修复] 重写 MM-PBSA/gmx_MMPBSA 活动看门狗：按 stdout、日志和 mdout 帧增长判断真实进度，避免静默输出被误判卡死；真实停滞时终止完整进程树（含 sander 子进程），并保留可恢复诊断。",
+        "[修复] MM-PBSA 报告不再因收敛差、采样偏少、轨迹抽帧等提示性 warning 排除整项结果；真实失败仍会正确标记。熵不可靠时提示“不可靠”，不再错误判成不利结合。",
+        "[修复] 报告优先采用模拟阶段记录的 GROMACS 版本，避免换机后误用当前分析机版本，保证方法学溯源一致。",
+        "[优化] MD/PyMOL 全局 DPI 与像素尺寸统一，新增方形像素计算及全路径适配；DOCX/PDF 文档图像不再固定压成 1200 px/150 DPI。",
+        "[修复] 报告生成时过滤未实际采用的字体回退警告，避免跨主机或缺少字体时污染分析有效性。",
+        "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口、P0 通道/孔道分析和 ChEMBL 下载完整性修复。",
+        "[优化] Windows、Linux、macOS 三平台统一重新编译，并执行活动看门狗、报告/DPI 回归、目标平台实加载和云端 SHA256 校验。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 32.5,
+          "sha256": "7714116114bf989e7960cc178a7cff887323210f81632ce9d956e8a6a73f98b8",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 34086747
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 34.6,
+          "sha256": "a0cc36e32ef03ae2d48b983295f849e8c17ed9ee56a086989a920b068b5571ba",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 36291699
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.22/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 36.0,
+          "sha256": "28c9a155c2927479e92f90feb9641ba2215d5d6595a310e3601095424f02e9d1",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 37792266
+        }
+      }
+    },
     {
       "version": "4.2.21",
       "release_date": "2026-12-27",
