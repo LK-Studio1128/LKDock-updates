@@ -45,18 +45,19 @@
       ]
     },
     "4.0": {
-      "target": "4.2.23",
+      "target": "4.2.24",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 4.0 主程序版本升级至 4.2.23。",
-        "[新增] 集成 Broad Repurposing Hub + Broad LINCS/CMap 配体数据库：支持 BRD 编号、完整 sample ID、化合物名称和已弃用 broad_id 查询；首次查询自动下载并缓存注释表，结果包含来源、PubChem CID 与 InChIKey。",
-        "[新增] Broad 配体下载：优先按 PubChem CID 获取 SDF，回退 SMILES 生成 2D SDF，并接入既有 SDF 完整性校验、配体列表读取和下载分发流程。",
-        "[修复] ChEMBL 名称查询改为 pref_name/同义词精确匹配并逐条核对候选，不再盲取全文检索第一条，不再把不同 BRD 名称误配成同一 CHEMBL ID。",
-        "[验证] 11 个平台主程序完成真实 Broad 查询/下载和 ChEMBL 精确查询验收。",
-        "[保留] 完整保留 MM-PBSA/GBSA 专用采样窗口、gmx_MMPBSA 活动看门狗、P0 通道/孔道分析和全局 DPI/报告溯源修复。",
-        "[优化] Windows、Linux、macOS 三平台统一重新编译，并执行 Broad/ChEMBL 查询下载、编译模块实加载和云端 SHA256 校验。"
+        "[RELEASE] 4.0 主程序版本升级至 4.2.24。",
+        "[修复] 统一配体力场路由：OpenMM 严格遵循 template_generator（GAFF/GAFF2、SMIRNOFF、Espaloma），GROMACS 严格遵循 forcefield_ligand（GAFF2/OpenFF）；默认统一为 GAFF2，并准确记录实际/请求/回退力场。",
+        "[修复] GROMACS OpenFF/Interchange 参数化为主配体、额外配体、混合组分和配体-配体生成一致且唯一的 moleculetype、残基名与 atomtype；遵守 charge_method，支持 OpenFF 失败自动回退 GAFF2。",
+        "[修复] Linux/macOS 界面移除未实现的 CGenFF 选项，明确 OpenMM 专属参数与 GROMACS 配体力场作用域；配体-配体 OpenMM 路径不再硬编码 GAFF2。",
+        "[修复] MD 快照、离子扩散图和配位快照在 NoJump 轨迹上按残基整分子重新成像到同一周期盒，水合层选择改为 PBC 感知，修复图像跨多个周期盒和配体远移问题。",
+        "[修复] unclear peptide/UNK 链在建系前识别并清理，修正 UNK/HETATM 剥离与孤立残基清理顺序，避免 LEU standalone/long bond；显式 preferred_resname/extra_resnames 现在真正过滤无关配体。",
+        "[保留] 完整保留 Broad/LINCS、ChEMBL 精确查询、MM-PBSA 专用窗口和活动看门狗、P0 通道/孔道分析及 DPI/报告修复。",
+        "[优化] Windows、Linux、macOS 三平台统一重新编译，并执行配体路由、PBC 快照、unclear peptide、Broad/ChEMBL、编译模块实加载和云端 SHA256 校验。"
       ]
     }
   }
