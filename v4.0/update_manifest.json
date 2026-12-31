@@ -1,9 +1,9 @@
 {
-  "latest_version": "4.2.28",
+  "latest_version": "4.2.29",
   "release_date": "2026-12-31",
   "min_version_required": "4.0.0",
   "changes": [
-    "[RELEASE] 4.0 主程序版本升级至 4.2.28。",
+    "[RELEASE] 4.0 主程序版本升级至 4.2.29。",
     "[修复] MM-PBSA/GBSA 干轨迹预处理全面加固：识别 Windows NTSTATUS 与 POSIX signal 等原生崩溃码；whole 阶段崩溃按 whole → 无 compact whole → nojump 安全降级；-center 失败不再重复同一条崩溃命令，并在 whole/nojump 两种中心化模式均不可用时复用已成功生成的 whole 干轨迹，继续执行 fragment-aware PBC 校正。",
     "[修复] 禁止将 -pbc atom 作为最终干轨迹回退，避免把同一分子内的原子重新映像到不同周期盒、造成 fragment 平移无法修复的分子内断裂。",
     "[修复] 为 dry TPR 上的 gmx trjconv / make_ndx 失败增加全体系后备：从 full-system TPR + 合并索引生成并校验干复合物拓扑 PDB，从全体系索引映射生成 index_dry.ndx，并让 PBC 校正和 -cr 参考结构优先复用已校验备用 PDB。",
@@ -12,37 +12,83 @@
   ],
   "platforms": {
     "macos": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.28/LKDock_v4.0_update_Mac.zip",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.29/LKDock_v4.0_update_Mac.zip",
       "file_size_mb": 32.7,
-      "sha256": "6fdd56129aefd689ba52cf491b89e310cebf0ad73d0166ad2e192d3a4f6e7d94",
+      "sha256": "5e82bff888ef61c7b4105fa4d6320f76206d8e04cace4b03a12f255d5f680943",
       "files_to_replace": [
         "main4.cpython-311-darwin.so"
       ],
       "python_version": "3.11",
-      "size": 34274587
+      "size": 34310186
     },
     "windows": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.28/LKDock_v4.0_update_Win.zip",
-      "file_size_mb": 34.8,
-      "sha256": "1ada92ad554b1d8eec780dd056c89092f511b7baacf7844e83b0dd1f90d3eadb",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.29/LKDock_v4.0_update_Win.zip",
+      "file_size_mb": 34.9,
+      "sha256": "00a26d4f61860d520047d95851df0dec0ebf3ead1d8847a1cd5985c99ccaf1da",
       "files_to_replace": [
         "main4.cp311-win_amd64.pyd"
       ],
       "python_version": "3.11",
-      "size": 36493456
+      "size": 36562824
     },
     "linux": {
-      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.28/LKDock_v4.0_update_Linux.zip",
-      "file_size_mb": 36.2,
-      "sha256": "408f13e7581eb03b3620dee82797488d4ffde93bff6c87a019daeb5c7da4aee3",
+      "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.29/LKDock_v4.0_update_Linux.zip",
+      "file_size_mb": 36.3,
+      "sha256": "9b1ad3b162998878836f598fccd512b088410f5b6c2b2903959853983ce5422e",
       "files_to_replace": [
         "main4.cpython-311-x86_64-linux-gnu.so"
       ],
       "python_version": "3.11",
-      "size": 37995699
+      "size": 38065288
     }
   },
   "versions": [
+    {
+      "version": "4.2.29",
+      "release_date": "2026-12-31",
+      "status": "stable",
+      "changes": [
+        "[RELEASE] 4.0 主程序版本升级至 4.2.29。",
+        "[修复] MM-PBSA/GBSA 干轨迹预处理全面加固：识别 Windows NTSTATUS 与 POSIX signal 等原生崩溃码；whole 阶段崩溃按 whole → 无 compact whole → nojump 安全降级；-center 失败不再重复同一条崩溃命令，并在 whole/nojump 两种中心化模式均不可用时复用已成功生成的 whole 干轨迹，继续执行 fragment-aware PBC 校正。",
+        "[修复] 禁止将 -pbc atom 作为最终干轨迹回退，避免把同一分子内的原子重新映像到不同周期盒、造成 fragment 平移无法修复的分子内断裂。",
+        "[修复] 为 dry TPR 上的 gmx trjconv / make_ndx 失败增加全体系后备：从 full-system TPR + 合并索引生成并校验干复合物拓扑 PDB，从全体系索引映射生成 index_dry.ndx，并让 PBC 校正和 -cr 参考结构优先复用已校验备用 PDB。",
+        "[验证] 跨体系真实回归通过：单链 NOS3、双链 PTPRC、小蛋白 EGF、多链 fixture、纯小分子多片段、核酸-配体、三斜盒和 Windows 原生崩溃分支；用户 100 ns CLIC5 轨迹以 20 帧 GBn2（含残基分解）端到端完成，ΔG_total=-24.72 kcal/mol，FINAL_RESULTS/FINAL_DECOMP/残基能量图完整产出。",
+        "[优化] Windows、Linux、macOS 三平台源码同步并重新编译，更新包 SHA256 与线上清单校验通过。"
+      ],
+      "min_from_version": "4.0.0",
+      "platforms": {
+        "macos": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.29/LKDock_v4.0_update_Mac.zip",
+          "file_size_mb": 32.7,
+          "sha256": "5e82bff888ef61c7b4105fa4d6320f76206d8e04cace4b03a12f255d5f680943",
+          "files_to_replace": [
+            "main4.cpython-311-darwin.so"
+          ],
+          "python_version": "3.11",
+          "size": 34310186
+        },
+        "windows": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.29/LKDock_v4.0_update_Win.zip",
+          "file_size_mb": 34.9,
+          "sha256": "00a26d4f61860d520047d95851df0dec0ebf3ead1d8847a1cd5985c99ccaf1da",
+          "files_to_replace": [
+            "main4.cp311-win_amd64.pyd"
+          ],
+          "python_version": "3.11",
+          "size": 36562824
+        },
+        "linux": {
+          "download_url": "https://github.com/LK-Studio1128/LKDock-updates/releases/download/v4.2.29/LKDock_v4.0_update_Linux.zip",
+          "file_size_mb": 36.3,
+          "sha256": "9b1ad3b162998878836f598fccd512b088410f5b6c2b2903959853983ce5422e",
+          "files_to_replace": [
+            "main4.cpython-311-x86_64-linux-gnu.so"
+          ],
+          "python_version": "3.11",
+          "size": 38065288
+        }
+      }
+    },
     {
       "version": "4.2.28",
       "release_date": "2026-12-31",

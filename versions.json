@@ -45,19 +45,17 @@
       ]
     },
     "4.0": {
-      "target": "4.2.26",
+      "target": "4.2.29",
       "main_file": "main4.py",
       "min_version": "4.0.0",
       "has_linux": true,
       "changes": [
-        "[RELEASE] 4.0 主程序版本升级至 4.2.26。",
-        "[修复] MD 运行进度改为真实 TPR 目标步数 + md.log/checkpoint 实际步数判定；checkpoint 通过 gmx dump 流式读取真实 step，修复多段 tinit 导致的时间/步数估算偏差，并正确识别 multistage.done 完成状态。",
-        "[优化] 大型轨迹的 GROMACS 原生分析先生成统一子采样 XTC，再供 RMSD/RMSF/Rg/SASA/H-bond/freevolume 使用，避免固定分析超时被全轨迹 I/O 消耗；原生分析工具不再重复追加 -dt。",
-        "[优化] freevolume 增加最大帧数与 ninsert 配置，大体系自动降低采样规模并使用更长超时，输出记录实际 ninsert。",
-        "[修复] 带电电解质混合体系不再把接触图渗流误判为中性溶质聚集，改由离子配位分析解释；新增按分析项独立缓存版本，避免无科学变化的全局重算。",
-        "[修复] 分析缓存升级时用规范化 JSON 比较输入，正确处理 tuple/list 往返；MM-PBSA 新默认值不再无故使旧结果失效，GROMACS 原生子工具 warning 可按分析项正确清理。",
-        "[保留] 完整保留 PBC 快照主盒成像、配体路由、unclear peptide、Broad/LINCS、ChEMBL 精确查询、MM-PBSA 专用窗口与活动看门狗、P0 通道分析。",
-        "[优化] Windows、Linux、macOS 三平台统一重新编译，并执行真实进度、运行选择弹窗、大轨迹子采样、PBC 快照、配体路由和云端 SHA256 校验。"
+        "[RELEASE] 4.0 主程序版本升级至 4.2.29。",
+        "[修复] MM-PBSA/GBSA 干轨迹预处理全面加固：识别 Windows NTSTATUS 与 POSIX signal 等原生崩溃码；whole 阶段崩溃按 whole → 无 compact whole → nojump 安全降级；-center 失败不再重复同一条崩溃命令，并在 whole/nojump 两种中心化模式均不可用时复用已成功生成的 whole 干轨迹，继续执行 fragment-aware PBC 校正。",
+        "[修复] 禁止将 -pbc atom 作为最终干轨迹回退，避免把同一分子内的原子重新映像到不同周期盒、造成 fragment 平移无法修复的分子内断裂。",
+        "[修复] 为 dry TPR 上的 gmx trjconv / make_ndx 失败增加全体系后备：从 full-system TPR + 合并索引生成并校验干复合物拓扑 PDB，从全体系索引映射生成 index_dry.ndx，并让 PBC 校正和 -cr 参考结构优先复用已校验备用 PDB。",
+        "[验证] 跨体系真实回归通过：单链 NOS3、双链 PTPRC、小蛋白 EGF、多链 fixture、纯小分子多片段、核酸-配体、三斜盒和 Windows 原生崩溃分支；用户 100 ns CLIC5 轨迹以 20 帧 GBn2（含残基分解）端到端完成，ΔG_total=-24.72 kcal/mol，FINAL_RESULTS/FINAL_DECOMP/残基能量图完整产出。",
+        "[优化] Windows、Linux、macOS 三平台源码同步并重新编译，更新包 SHA256 与线上清单校验通过。"
       ]
     }
   }
